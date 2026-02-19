@@ -1,0 +1,118 @@
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { formatNumber } from "@/utils/common";
+import clsx from "clsx";
+import { ChevronRight, Sparkles, TrendingDown, TrendingUp } from "lucide-react";
+import { useMemo } from "react";
+
+export const OverviewCard = () => {
+  const {
+    totalPoints,
+    status,
+    statusPercentage,
+    pointSummary,
+    couponsSummary,
+    activeCampaignsCount,
+  } = useMemo(() => {
+    return {
+      totalPoints: formatNumber(18750),
+      status: "up",
+      statusPercentage: "+15%",
+      pointSummary: [
+        {
+          label: "Total Points Earned",
+          value: formatNumber(18750),
+        },
+        {
+          label: "Points in Process",
+          value: formatNumber(240),
+        },
+        {
+          label: "Potential Earning",
+          value: formatNumber(1320),
+        },
+      ],
+      couponsSummary: [
+        {
+          label: "Coupons Available",
+          value: formatNumber(3),
+        },
+        {
+          label: "Coupons in Process",
+          value: formatNumber(2),
+        },
+      ],
+      activeCampaignsCount: formatNumber(3),
+    };
+  }, []);
+
+  return (
+    <Card className="rounded-3xl border-0 text-white shadow-lg gap-3 p-6 bg-linear-to-b from-[#0D50D8] via-[#0B42B8] to-[#072A72]">
+      <CardHeader className="space-y-2 p-0 gap-0">
+        <div className="flex items-center gap-2">
+          <span className="flex size-6 items-center justify-center text-amber-400">
+            <Sparkles className="size-5" />
+          </span>
+          <CardTitle className="text-xs tracking-wider font-extralight text-white/80">
+            FlickPoints Balance
+          </CardTitle>
+        </div>
+        <div className="flex items-center gap-4">
+          <span className="text-5xl font-bold tracking-tight">
+            {totalPoints}
+          </span>
+          <Badge
+            className={clsx(
+              "px-2.5 py-0.5 text-sm font-extralight",
+              status === "up"
+                ? "bg-[#00C95020] text-[#7BF1A8]"
+                : "bg-[#FF000020] text-[#FF0000]"
+            )}
+          >
+            {status === "up" ? (
+              <TrendingUp className="size-4!" />
+            ) : (
+              <TrendingDown className="size-4!" />
+            )}
+            {statusPercentage}
+          </Badge>
+        </div>
+      </CardHeader>
+
+      <CardContent className="space-y-4 p-0">
+        <div className="grid grid-cols-3 gap-3">
+          {pointSummary.map((item) => (
+            <div className="flex h-22 flex-col rounded-xl bg-white/10 p-3 border border-white/10">
+              <p className="text-[0.6rem] font-extralight uppercase tracking-wider text-white/80">
+                {item.label}
+              </p>
+              <p className="mt-auto text-lg font-bold">{item.value}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          {couponsSummary.map((item) => (
+            <div className="flex items-center gap-2 rounded-xl bg-white/10 p-3 border border-white/20">
+              <span className="font-bold text-white">{item.value}</span>
+              <span className="text-[0.6rem] font-extralight uppercase tracking-wider text-white/80">
+                {item.label}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <Button className="flex h-13 w-full items-center justify-between rounded-2xl bg-white/10 p-3 text-left transition-colors hover:bg-white/15 border border-white/10">
+          <div className="flex items-center gap-2">
+            <span className="size-2 rounded-full bg-[#0BB35A50]" />
+            <span className="text-sm font-medium tracking-wide">
+              {activeCampaignsCount} Active Campaigns
+            </span>
+          </div>
+          <ChevronRight className="size-4 text-white/80" />
+        </Button>
+      </CardContent>
+    </Card>
+  );
+};

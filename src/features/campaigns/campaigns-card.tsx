@@ -1,0 +1,203 @@
+import { Card, CardContent } from "@/components/ui/card";
+import clsx from "clsx";
+import {
+  Award,
+  Check,
+  CircleCheckBig,
+  Clock,
+  ShieldAlert,
+  Trophy,
+} from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
+import { useState } from "react";
+import { ProgramDetails } from "./program-details";
+
+export interface ProgramDetails {
+  label: string;
+  complete: boolean;
+  target: number;
+  current: number;
+}
+
+interface CampaignsCardProps {
+  data: {
+    id: string;
+    name: string;
+    duration: string;
+    rank: string | undefined;
+    isQualified: boolean;
+    coupons: string;
+    flickpoints: string;
+    programsComplete: number;
+    programsTotal: number;
+    programItems: ProgramDetails[];
+  };
+}
+
+export const CampaignsCard: React.FC<CampaignsCardProps> = ({
+  data: campaignData,
+}) => {
+  const [programSheetOpen, setProgramSheetOpen] = useState(false);
+  const [selectedProgram, setSelectedProgram] = useState<ProgramDetails | null>(
+    null
+  );
+
+  const openSheet = (data: ProgramDetails) => {
+    setSelectedProgram(data);
+    setProgramSheetOpen(true);
+  };
+
+  const closeSheet = () => {
+    setProgramSheetOpen(false);
+    setSelectedProgram(null);
+  };
+
+  return (
+    <>
+      <Card
+        className="overflow-hidden border border-slate-200 bg-white shadow-sm gap-0 p-0"
+        style={{ boxShadow: "0px 2px 8px 0px rgba(7, 42, 114, 0.08)" }}
+      >
+        <CardContent className="space-y-3 p-4">
+          <div className="flex items-start justify-between">
+            <div className="flex items-center gap-2">
+              <span
+                className={clsx(
+                  "flex size-11 shrink-0 items-center justify-center rounded-xl text-white bg-linear-to-b from-[#0BB35A] to-[#059669]"
+                )}
+              >
+                <Trophy className="size-5" strokeWidth={2} />
+              </span>
+              <div>
+                <h3 className="font-bold text-[#072A72]">
+                  {campaignData.name}
+                </h3>
+                <span className="inline-flex items-center gap-1 text-[#6B7280]">
+                  <Clock className="size-3!" />
+                  <span className="text-xs font-semibold">
+                    {campaignData.duration} left
+                  </span>
+                </span>
+              </div>
+            </div>
+
+            <Badge
+              className={clsx(
+                "gap-1 rounded-full px-2 py-1 border-0 font-semibold",
+                campaignData.isQualified
+                  ? "bg-[#D1FAE5] text-[#0BB35A]"
+                  : "bg-[#FFF0D4] text-[#EA7B04]"
+              )}
+            >
+              {campaignData.isQualified ? (
+                <CircleCheckBig className="size-4!" />
+              ) : (
+                <ShieldAlert className="size-4!" />
+              )}
+
+              <span className="underline text-xs">
+                {campaignData.isQualified ? "Qualified" : "Not Qualified"}
+              </span>
+            </Badge>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge className="rounded-full border-0 bg-[#E9F5FF] text-[#0D50D8] font-semibold">
+              <Award className="size-3.5 text-[#0D50D8]" />#
+              {campaignData.rank ? campaignData.rank : "--"}
+            </Badge>
+          </div>
+
+          <div className="space-y-1 mt-4">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold text-[#6B7280]">
+                Programs
+              </span>
+              <span className="text-xs font-semibold text-[#0D50D8]">
+                {campaignData.programsComplete}/{campaignData.programsTotal}{" "}
+                Complete
+              </span>
+            </div>
+            <div data-program-tags className="w-full">
+              <Carousel
+                opts={{
+                  align: "start",
+                  loop: false,
+                  containScroll: "trimSnaps",
+                }}
+                className="w-full overflow-hidden"
+              >
+                <CarouselContent className="-ml-2">
+                  {campaignData.programItems.map((item) => (
+                    <CarouselItem key={item.label} className="pl-2 basis-auto!">
+                      <button
+                        type="button"
+                        onClick={() => openSheet(item)}
+                        className="w-full text-left"
+                      >
+                        <Badge
+                          className={clsx(
+                            "gap-1.5 w-full justify-start border-0 px-2.5 py-1.5 text-xs rounded-full whitespace-nowrap cursor-pointer",
+                            item.complete
+                              ? "bg-[#F0FDF4] text-[#072A72] border-[#0BB35A30] border-[0.72px] font-semibold"
+                              : "bg-[#F9FAFB] text-[#6B7280] font-light border-[#E8E8ED] border-[0.72px]"
+                          )}
+                        >
+                          {item.complete ? (
+                            <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#0BB35A]">
+                              <Check
+                                className="size-3 text-white"
+                                strokeWidth={2}
+                              />
+                            </span>
+                          ) : (
+                            <span className="size-3.5 rounded-full border border-slate-400" />
+                          )}
+                          {item.label}
+                        </Badge>
+                      </button>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+              </Carousel>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-2 text-sm">
+            <span className="flex flex-col bg-[#F9FAFB] rounded-xl p-2 gap-1">
+              <span className="text-slate-500 font-light text-xs">Coupons</span>
+              <span className="font-bold text-[#8B5CF6]">
+                {campaignData.coupons}
+              </span>
+            </span>
+            <span className="flex flex-col bg-[#F9FAFB] rounded-xl p-2 gap-1">
+              <span className="text-slate-500 font-light text-xs">
+                Flickpoints
+              </span>
+              <span className="font-bold text-[#0BB35A]">
+                {campaignData.flickpoints}
+              </span>
+            </span>
+          </div>
+        </CardContent>
+      </Card>
+
+      <ProgramDetails
+        open={programSheetOpen}
+        toggle={closeSheet}
+        data={
+          selectedProgram ?? {
+            label: "",
+            complete: false,
+            target: 0,
+            current: 0,
+          }
+        }
+      />
+    </>
+  );
+};
