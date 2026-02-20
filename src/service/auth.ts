@@ -48,14 +48,14 @@ export const setAuth = ({ token, user }: { token: string; user: FaUser }) => {
 };
 
 export const clearAuth = () => {
-  const tourCompleted = localStorageHelper.getItem("pulse_tour_completed");
+  const tourCompleted = localStorageHelper.getItem("onboarding_complete");
 
   localStorageHelper.clearAll();
   sessionStorage.clear();
   cookieHelper.deleteAllCookies();
 
   if (tourCompleted !== null) {
-    localStorageHelper.setItem("pulse_tour_completed", tourCompleted);
+    localStorageHelper.setItem("onboarding_complete", tourCompleted);
   }
 };
 
