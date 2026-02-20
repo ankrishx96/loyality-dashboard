@@ -1,17 +1,17 @@
+import { config } from "@/constants/config";
 import cookieHelper from "@/utils/cookieHelper";
 import axios, {
   type AxiosRequestConfig,
   type AxiosRequestHeaders,
 } from "axios";
 import { clearAuth } from "./auth";
-import { getApiEndpoint } from "@/constants/config";
 
 interface AdaptAxiosRequestConfig extends AxiosRequestConfig {
   headers: AxiosRequestHeaders;
 }
 
 const axiosInstance = axios.create({
-  baseURL: getApiEndpoint(),
+  baseURL: config.apiEndpoint,
 });
 
 axiosInstance.interceptors.request.use(

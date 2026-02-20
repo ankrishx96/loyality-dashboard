@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
-import { RuntimeConfigInitializer } from "@/components/RuntimeConfigInitializer";
 import { Toaster } from "@/components/ui/sonner";
 import { TENANT_CONFIG } from "@/config";
 import Providers from "@/providers";
@@ -44,7 +43,6 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#f9fafb]`}
       >
-        <RuntimeConfigInitializer />
         <Providers>{children}</Providers>
         <Toaster
           position="bottom-center"
