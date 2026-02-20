@@ -41,7 +41,7 @@ export const Filters = () => {
 
       <div className="flex gap-3 items-center">
         <div className="flex items-center justify-center text-[#8E97A8]">
-          <Calendar className="size-4" />
+          <Calendar className="size-4 ml-2" />
         </div>
         <div className="flex gap-2 flex-1">
           {timeOptions.map((opt) => (

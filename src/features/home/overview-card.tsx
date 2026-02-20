@@ -4,9 +4,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatNumber } from "@/utils/common";
 import clsx from "clsx";
 import { ChevronRight, Sparkles, TrendingDown, TrendingUp } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 
 export const OverviewCard = () => {
+  const router = useRouter();
+
   const {
     totalPoints,
     status,
@@ -103,7 +106,10 @@ export const OverviewCard = () => {
           ))}
         </div>
 
-        <Button className="flex h-13 w-full items-center justify-between rounded-2xl bg-white/10 p-3 text-left transition-colors hover:bg-white/15 border border-white/10">
+        <Button
+          onClick={() => router.push("/campaigns")}
+          className="flex h-13 w-full items-center justify-between rounded-2xl bg-white/10 p-3 text-left transition-colors hover:bg-white/15 border border-white/10"
+        >
           <div className="flex items-center gap-2">
             <span className="size-2 rounded-full bg-[#0BB35A50]" />
             <span className="text-sm font-medium tracking-wide">
