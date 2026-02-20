@@ -1,4 +1,5 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Select,
@@ -111,13 +112,15 @@ export const LeaderboardCard = () => {
               #{userRank ? userRank : "--"}
             </span>
           </p>
-          <Link
-            href={leaderboardUrl}
-            className="inline-flex items-center gap-0.5 text-sm font-semibold text-[#0D50D8] hover:underline"
+
+          <Button
+            variant="link"
+            className="inline-flex items-center gap-0.5 text-sm font-semibold text-[#0D50D8] hover:underline px-0 h-auto"
+            disabled
           >
             See full leaderboard
             <ChevronRight className="size-3" />
-          </Link>
+          </Button>
         </div>
       </CardContent>
     </Card>
