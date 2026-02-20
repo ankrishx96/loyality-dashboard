@@ -1,4 +1,7 @@
-import { LoginForm } from "@/components/login";
+"use client";
+
+import { LoginForm, OTPBasedLogin } from "@/components/login";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TENANT_CONFIG } from "@/config";
 import dayjs from "dayjs";
 
@@ -64,7 +67,18 @@ export default function LoginPage() {
         {/* Login Form Container */}
         <div className="flex flex-1 items-center justify-center relative z-10">
           <div className="w-full max-w-md">
-            <LoginForm />
+            <Tabs defaultValue="fa" className="w-full">
+              <TabsList className="grid w-full grid-cols-2 mb-4">
+                <TabsTrigger value="fa">FA Identity</TabsTrigger>
+                <TabsTrigger value="otp">OTP</TabsTrigger>
+              </TabsList>
+              <TabsContent value="fa">
+                <LoginForm />
+              </TabsContent>
+              <TabsContent value="otp">
+                <OTPBasedLogin />
+              </TabsContent>
+            </Tabs>
           </div>
         </div>
 

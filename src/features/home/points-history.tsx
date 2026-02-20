@@ -4,6 +4,7 @@ import clsx from "clsx";
 import dayjs from "dayjs";
 import type { IconName } from "lucide-react/dynamic";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 
 const transactionStatusConfig = {
@@ -12,8 +13,11 @@ const transactionStatusConfig = {
 };
 
 export const PointsHistory = () => {
-  const { pointsHistoryItems } = useMemo(() => {
+  const router = useRouter();
+
+  const { pointsHistoryItems, redirectUrl } = useMemo(() => {
     return {
+      redirectUrl: "/history",
       pointsHistoryItems: [
         {
           description: "Campaign: Summer Sales Push",
@@ -60,7 +64,7 @@ export const PointsHistory = () => {
           <p className="text-sm text-slate-500">Recent transactions</p>
         </div>
         <Link
-          href="#"
+          href={redirectUrl}
           className="text-sm font-semibold text-[#0D50D8] hover:underline self-center"
         >
           View all

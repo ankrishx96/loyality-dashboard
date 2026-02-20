@@ -1,13 +1,21 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { TENANT_CONFIG } from "@/config";
 import useAuth from "@/hooks/useAuth";
 import { getErrorFromApi } from "@/utils/helperFunctions";
-import { ArrowRight, Headset, Loader2Icon, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  Headset,
+  Loader2Icon,
+  ShieldCheck,
+  Smartphone,
+} from "lucide-react";
 import { toast } from "sonner";
 
 export function LoginForm({
@@ -616,6 +624,206 @@ export function LoginForm({
           Need help signing in?
         </p>
 
+        <a
+          href={TENANT_CONFIG.branding.supportUrl}
+          className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+        >
+          <Headset className="h-4 w-4" />
+          Contact Support
+        </a>
+      </div>
+    </form>
+  );
+}
+
+const OTP_LENGTH = 6;
+const RESEND_COOLDOWN_SEC = 60;
+
+export function OTPBasedLogin({
+  className,
+  ...props
+}: React.ComponentProps<"form">) {
+  const [step, setStep] = useState<"phone" | "otp">("phone");
+  const [phoneOrEmail, setPhoneOrEmail] = useState("");
+  const [otp, setOtp] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [resendCooldown, setResendCooldown] = useState(0);
+  const otpInputRef = useRef<HTMLInputElement>(null);
+
+  const handleRequestOTP = (e: React.FormEvent) => {
+    e.preventDefault();
+    const value = phoneOrEmail.trim();
+    if (!value) {
+      toast.error("Please enter your phone number or email");
+      return;
+    }
+    setIsLoading(true);
+    // TODO: Call your send-OTP API here
+    setTimeout(() => {
+      setIsLoading(false);
+      setStep("otp");
+      setResendCooldown(RESEND_COOLDOWN_SEC);
+      toast.success("OTP sent to your phone/email");
+      setTimeout(() => otpInputRef.current?.focus(), 100);
+    }, 800);
+  };
+
+  const handleVerifyOTP = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (otp.length !== OTP_LENGTH) {
+      toast.error(`Please enter the ${OTP_LENGTH}-digit OTP`);
+      return;
+    }
+    setIsLoading(true);
+    // TODO: Call your verify-OTP API here, then redirect or set session
+    setTimeout(() => {
+      setIsLoading(false);
+      toast.success("Logged in successfully");
+    }, 800);
+  };
+
+  const handleResendOTP = () => {
+    if (resendCooldown > 0) return;
+    setResendCooldown(RESEND_COOLDOWN_SEC);
+    // TODO: Call send-OTP API again
+    toast.success("OTP resent");
+  };
+
+  useEffect(() => {
+    if (step !== "otp" || resendCooldown <= 0) return;
+    const t = setInterval(
+      () => setResendCooldown((c) => Math.max(0, c - 1)),
+      1000
+    );
+    return () => clearInterval(t);
+  }, [step, resendCooldown]);
+
+  return (
+    <form
+      className={cn(
+        "border border-border/50 rounded-2xl shadow-md flex flex-col gap-8",
+        className
+      )}
+      {...props}
+    >
+      {/* Header */}
+      <div className="flex flex-col items-center gap-4 relative overflow-hidden text-center px-8 pt-8 md:px-10 md:pt-10">
+        <div className="relative">
+          <div className="absolute inset-0 rounded-full bg-primary/10 blur-xl" />
+          <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-primary/20 bg-primary/5">
+            <Smartphone className="h-9 w-9 text-primary" />
+          </div>
+        </div>
+        <div className="to-primary/10 pointer-events-none absolute top-0 h-52 w-full rounded-t-xl bg-linear-to-t from-transparent" />
+        <div className="space-y-1">
+          <h1 className="text-3xl font-semibold tracking-tight">
+            {step === "phone" ? "Sign in with OTP" : "Enter verification code"}
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            {step === "phone"
+              ? "We’ll send a one-time code to your phone or email"
+              : `We sent a ${OTP_LENGTH}-digit code to ${phoneOrEmail}`}
+          </p>
+        </div>
+      </div>
+
+      <div className="space-y-4 px-8 md:px-10">
+        {step === "phone" ? (
+          <>
+            <div className="space-y-2">
+              <Label htmlFor="otp-login-identifier">Phone or email</Label>
+              <Input
+                id="otp-login-identifier"
+                type="text"
+                placeholder="e.g. +1 234 567 8900 or you@example.com"
+                value={phoneOrEmail}
+                onChange={(e) => setPhoneOrEmail(e.target.value)}
+                className="h-11"
+                autoComplete="tel email"
+                disabled={isLoading}
+              />
+            </div>
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full h-12 text-base font-semibold"
+              onClick={handleRequestOTP}
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <>
+                  <Loader2Icon className="w-5 h-5 animate-spin mr-2" />
+                  Sending OTP...
+                </>
+              ) : (
+                "Send OTP"
+              )}
+            </Button>
+          </>
+        ) : (
+          <>
+            <div className="space-y-2">
+              <Label htmlFor="otp-login-code">Verification code</Label>
+              <Input
+                ref={otpInputRef}
+                id="otp-login-code"
+                type="text"
+                inputMode="numeric"
+                maxLength={OTP_LENGTH}
+                placeholder="000000"
+                value={otp}
+                onChange={(e) =>
+                  setOtp(e.target.value.replace(/\D/g, "").slice(0, OTP_LENGTH))
+                }
+                className="h-12 text-center text-xl tracking-[0.5em] font-mono"
+                disabled={isLoading}
+              />
+            </div>
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full h-12 text-base font-semibold"
+              onClick={handleVerifyOTP}
+              disabled={isLoading || otp.length !== OTP_LENGTH}
+            >
+              {isLoading ? (
+                <>
+                  <Loader2Icon className="w-5 h-5 animate-spin mr-2" />
+                  Verifying...
+                </>
+              ) : (
+                "Verify & sign in"
+              )}
+            </Button>
+            <div className="flex items-center justify-between text-sm">
+              <button
+                type="button"
+                onClick={() => setStep("phone")}
+                className="text-muted-foreground hover:text-foreground"
+              >
+                Change number / email
+              </button>
+              <button
+                type="button"
+                onClick={handleResendOTP}
+                disabled={resendCooldown > 0}
+                className={cn(
+                  "font-medium text-primary hover:underline disabled:opacity-50 disabled:pointer-events-none"
+                )}
+              >
+                {resendCooldown > 0
+                  ? `Resend in ${resendCooldown}s`
+                  : "Resend OTP"}
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+
+      <div className="border-t border-border/60 px-8 py-6 text-center">
+        <p className="mb-2 text-sm text-muted-foreground">
+          Need help signing in?
+        </p>
         <a
           href={TENANT_CONFIG.branding.supportUrl}
           className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"

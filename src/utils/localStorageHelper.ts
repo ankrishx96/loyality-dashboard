@@ -24,19 +24,19 @@ const localStorageHelper = {
   },
 };
 
-export const tourStorage = {
-  TOUR_COMPLETED_KEY: "tour_completed",
+const ONBOARDING_COMPLETE_KEY = "onboarding_complete";
 
-  hasCompletedTour(): boolean {
-    return localStorageHelper.getItem(this.TOUR_COMPLETED_KEY) === true;
+export const onboardingStorage = {
+  isOnboardingComplete(): boolean {
+    return localStorageHelper.getItem(ONBOARDING_COMPLETE_KEY) === true;
   },
 
-  markTourCompleted(): void {
-    localStorageHelper.setItem(this.TOUR_COMPLETED_KEY, true);
+  setOnboardingComplete(): void {
+    localStorageHelper.setItem(ONBOARDING_COMPLETE_KEY, true);
   },
 
-  resetTourStatus(): void {
-    localStorageHelper.removeItem(this.TOUR_COMPLETED_KEY);
+  resetOnboarding(): void {
+    localStorageHelper.removeItem(ONBOARDING_COMPLETE_KEY);
   },
 };
 
