@@ -46,7 +46,7 @@ export const LeaderboardCard = () => {
 
   return (
     <Card
-      className="rounded-2xl border-0 gap-4 p-4"
+      className="relative rounded-2xl border-0 gap-4 p-4 opacity-60 pointer-events-none before:content-[''] before:absolute before:inset-0 before:bg-white before:bg-opacity-60 before:rounded-2xl before:z-10"
       style={{ boxShadow: "0px 2px 8px 0px rgba(7, 42, 114, 0.08)" }}
     >
       <CardHeader className="flex flex-row items-center justify-between gap-0 p-0">

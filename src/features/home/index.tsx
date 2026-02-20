@@ -14,8 +14,8 @@ export const HomeFeature = () => {
       <ActiveCampaignsCard />
       <QuickWinsCard />
       <LeaderboardCard />
-      <Insights />
       <PointsHistory />
+      {/* <Insights /> */}
     </div>
   );
 };

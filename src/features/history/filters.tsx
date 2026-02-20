@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import clsx from "clsx";
 import { Calendar } from "lucide-react";
-import { useState } from "react";
 
 const typeOptions = [
   { label: "All", value: "all" },
@@ -15,21 +14,26 @@ const timeOptions = [
   { label: "All Time", value: "alltime" },
 ];
 
-export const Filters = () => {
-  const [type, setType] = useState("all");
-  const [time, setTime] = useState("week");
+interface FiltersProps {
+  filters: {
+    overview: string;
+    tab: string;
+  };
+  setFilters: (filters: FiltersProps["filters"]) => void;
+}
 
+export const Filters: React.FC<FiltersProps> = ({ filters, setFilters }) => {
   return (
     <div className="p-2 bg-white rounded-xl flex flex-col gap-2 drop-shadow-md w-full">
       <div className="flex gap-2 mb-1 border-b border-gray-200 pb-3">
         {typeOptions.map((opt) => (
           <Button
             key={opt.value}
-            onClick={() => setType(opt.value)}
+            onClick={() => setFilters({ ...filters, overview: opt.value })}
             variant="ghost"
             className={clsx(
               "flex-1 font-semibold rounded-full px-5 py-2 text-sm",
-              type === opt.value
+              filters.overview === opt.value
                 ? "bg-[#0D50D8] text-white"
                 : "bg-[#F3F4F6] text-[#8E97A8] hover:bg-[#EDEFF3]"
             )}
@@ -47,11 +51,11 @@ export const Filters = () => {
           {timeOptions.map((opt) => (
             <Button
               key={opt.value}
-              onClick={() => setTime(opt.value)}
+              onClick={() => setFilters({ ...filters, tab: opt.value })}
               variant="ghost"
               className={clsx(
                 "rounded-full px-3 h-7 text-xs font-semibold",
-                time === opt.value
+                filters.tab === opt.value
                   ? "bg-white text-[#0D50D8] border border-[#E1E6F0] shadow-sm"
                   : "text-[#6B7280] bg-transparent hover:bg-[#F6F7FA]"
               )}

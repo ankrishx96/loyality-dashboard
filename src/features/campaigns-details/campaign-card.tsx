@@ -2,11 +2,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import clsx from "clsx";
-import { Clock, Info, Trophy } from "lucide-react";
+import { CircleAlert, CircleCheckBig, Info, Trophy } from "lucide-react";
 import { useState } from "react";
 import { CampaignCardData } from ".";
 import { ProgressWithMarker } from "./progess-w-marker";
 import { RewardDetails } from "./reward-details";
+import { CampaignSheet } from "../campaigns/campaign-sheet";
 
 export interface CampaignCardProps {
   campaign: CampaignCardData;
@@ -14,9 +15,18 @@ export interface CampaignCardProps {
 
 export const CampaignCard: React.FC<CampaignCardProps> = ({ campaign }) => {
   const [rewardDetailsOpen, setRewardDetailsOpen] = useState(false);
+  const [campaignSheetOpen, setCampaignSheetOpen] = useState(false);
 
   const toggleRewardDetails = () => {
     setRewardDetailsOpen((prev) => !prev);
+  };
+
+  const openSheet = () => {
+    setCampaignSheetOpen(true);
+  };
+
+  const closeSheet = () => {
+    setCampaignSheetOpen(false);
   };
 
   return (
@@ -47,25 +57,29 @@ export const CampaignCard: React.FC<CampaignCardProps> = ({ campaign }) => {
                 </span>
               </div>
             </div>
-            <Badge className="gap-1 rounded-full border-0 bg-[#F3F4F6] text-[#6B7280] font-semibold">
-              <Clock className="size-3! text-[#FFB020]" />
-              {campaign.duration}
+            <Badge
+              onClick={openSheet}
+              className="gap-1 px-2 py-1 rounded-full border-0 bg-[#D1FAE5] text-[#0BB35A] font-semibold"
+            >
+              <CircleCheckBig className="size-3!" />
+              <span className="underline cursor-pointer">Qualified</span>
+            </Badge>
+
+            <Badge
+              onClick={openSheet}
+              className="gap-1 px-2 py-1 rounded-full border-0 bg-[#FFF0D4] text-[#EA7B04] font-semibold"
+            >
+              <CircleAlert className="size-3!" />
+              <span className="underline cursor-pointer">Not Qualified</span>
             </Badge>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="flex flex-col bg-[#F4F7FE] rounded-2xl p-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[#6B7280] font-medium text-xs">
-                  Units Achieved
-                </span>
-                <span
-                  className="inline-flex items-center"
-                  title="Total units achieved in this campaign"
-                >
-                  <Info className="size-3 text-[#A1A6B6]" />
-                </span>
-              </div>
+              <span className="text-[#6B7280] font-medium text-xs">
+                Units Achieved
+              </span>
+
               <span className="text-[#0D50D8] font-bold text-md">
                 {campaign.unitsAchieved}
               </span>
@@ -118,6 +132,17 @@ export const CampaignCard: React.FC<CampaignCardProps> = ({ campaign }) => {
         open={rewardDetailsOpen}
         toggle={toggleRewardDetails}
         data={campaign}
+      />
+
+      <CampaignSheet
+        open={campaignSheetOpen}
+        toggle={closeSheet}
+        data={{
+          label: "",
+          complete: false,
+          target: 0,
+          current: 0,
+        }}
       />
     </>
   );

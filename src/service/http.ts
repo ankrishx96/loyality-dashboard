@@ -4,7 +4,7 @@ import axios, {
   type AxiosRequestConfig,
   type AxiosRequestHeaders,
 } from "axios";
-import { clearAuth } from "./auth";
+import { clearAuth, redirectToLogin } from "./auth";
 
 interface AdaptAxiosRequestConfig extends AxiosRequestConfig {
   headers: AxiosRequestHeaders;
@@ -36,12 +36,14 @@ axiosInstance.interceptors.response.use(
   async (error) => {
     if (error.response && error.response.status === 401) {
       try {
-        const { storeUtils } = await import("@/store");
-        await storeUtils.logout();
-      } catch (error) {
-        console.error("Logout error:", error);
+        const { store } = await import("@/store");
+        const { clearUser } = await import("@/store/features/user/userSlice");
+        store.dispatch(clearUser());
+      } catch (e) {
+        console.error("Logout error:", e);
       } finally {
         clearAuth();
+        redirectToLogin();
       }
     }
     return Promise.reject(error);

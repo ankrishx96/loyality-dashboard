@@ -8,10 +8,15 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { ChangeCompany } from "@/features/change-company";
-import useAuth from "@/hooks/useAuth";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useUser } from "@/store/features/user/useUser";
-import { LogOut, Sparkles, User } from "lucide-react";
+import { LogOut, Sparkles, Store, User } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useMemo, useState } from "react";
 
@@ -19,9 +24,15 @@ const ROUTES_WITHOUT_HEADER = ["/campaigns-details", "/campaigns", "/history"];
 
 export const Layout = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
-  const { user, userInitials } = useUser();
-  const { handleLogout } = useAuth();
-  const [companies, setCompanies] = useState<any[]>([]);
+  const {
+    user,
+    userInitials,
+    logoutUser,
+    outlets,
+    selectedOutletId,
+    selectedOutlet,
+    setSelectedOutletId,
+  } = useUser();
   const [popoverOpen, setPopoverOpen] = useState(false);
 
   const hideHeader = useMemo(
@@ -29,10 +40,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
     [pathname]
   );
 
-  const canUserChangeCompany = useMemo(() => {
-    if (!user) return false;
-    return [0, 3].includes(Number(user.portalUserRole));
-  }, [user]);
+  const handleLogout = async () => await logoutUser();
 
   return (
     <div className="flex min-h-dvh w-full flex-col">
@@ -51,7 +59,35 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            {outlets.length > 0 && (
+              <Select
+                value={selectedOutletId != null ? String(selectedOutletId) : ""}
+                onValueChange={(value) =>
+                  setSelectedOutletId(value ? Number(value) : null)
+                }
+              >
+                <SelectTrigger
+                  className="w-[180px] max-w-[50vw] border-[#E1E6F0] text-[#072A72] font-medium"
+                  size="default"
+                >
+                  <Store className="size-4 shrink-0 text-[#6B7280]" />
+                  <SelectValue placeholder="Select outlet">
+                    {selectedOutlet?.shopName ?? "Select outlet"}
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectContent>
+                  {outlets.map((outlet) => (
+                    <SelectItem
+                      key={outlet.outletId}
+                      value={String(outlet.outletId)}
+                    >
+                      {outlet.shopName}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
             {user && (
               <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
                 <PopoverTrigger asChild>
@@ -78,13 +114,6 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                     </div>
 
                     <div className="p-2 space-y-2">
-                      {canUserChangeCompany && (
-                        <ChangeCompany
-                          updateCompanies={setCompanies}
-                          onCompanyChange={() => setPopoverOpen(false)}
-                        />
-                      )}
-
                       <Button
                         variant="ghost"
                         onClick={handleLogout}

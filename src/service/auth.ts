@@ -14,7 +14,7 @@ export const getUserInfoCookie = () => {
 
   try {
     const parsedUser = JSON.parse(userCookie);
-    return parsedUser?.id ? parsedUser : null;
+    return parsedUser?.phoneNumber ? parsedUser : null;
   } catch {
     return null;
   }

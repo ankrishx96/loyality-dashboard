@@ -1,11 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
+import { outletReducer } from "@/store/features/outlet/outletSlice";
 import { userReducer } from "@/store/features/user/userSlice";
-import companyReducer from "@/store/features/company/companySlice";
 
 export const store = configureStore({
   reducer: {
     user: userReducer,
-    company: companyReducer,
+    outlet: outletReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

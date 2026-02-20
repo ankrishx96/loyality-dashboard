@@ -5,6 +5,8 @@ import dayjs from "dayjs";
 import { Calendar, Check, CircleCheck, X } from "lucide-react";
 import type { IconName } from "lucide-react/dynamic";
 import { useMemo } from "react";
+import { TransactionType } from "../home/points-history";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const iconConfig = {
   credit: "text-[#0BB35A] bg-[#F0FDF4]",
@@ -15,11 +17,13 @@ interface HistoryCardProps {
   mode?: "flickpoints" | "coupons";
   data: {
     title: string;
-    description: string;
+    subtitle: string;
     points: number;
     date: string;
     icon: string;
     status: string;
+    transactionType: string;
+    transactionDate: string;
   };
 }
 
@@ -27,16 +31,25 @@ export const HistoryCard: React.FC<HistoryCardProps> = ({
   data,
   mode = "flickpoints",
 }) => {
-  const { title, description, points, date, icon, status } = useMemo(() => {
+  const {
+    title,
+    description,
+    points,
+    date,
+    icon,
+    transactionType,
+    transactionDate,
+  } = useMemo(() => {
     return {
       title: data.title,
-      description: data.description,
+      description: data.subtitle,
       points: data.points,
       date: data.date,
-      icon: data.icon,
-      status: data.status,
+      icon: data.icon || "chart-line",
+      transactionType: data?.transactionType as TransactionType,
+      transactionDate: data?.transactionDate,
     };
-  }, []);
+  }, [data]);
 
   if (mode === "coupons") {
     return (
@@ -45,7 +58,7 @@ export const HistoryCard: React.FC<HistoryCardProps> = ({
           <div
             className={clsx(
               "relative flex size-12 items-center justify-center rounded-2xl mr-3",
-              iconConfig[status as keyof typeof iconConfig]
+              iconConfig[transactionType === "Earned" ? "credit" : "debit"]
             )}
           >
             <Icon name={icon as IconName} className="size-6" />
@@ -99,14 +112,14 @@ export const HistoryCard: React.FC<HistoryCardProps> = ({
         <div
           className={clsx(
             "flex size-12 items-center justify-center rounded-2xl mr-3",
-            iconConfig[status as keyof typeof iconConfig]
+            iconConfig[transactionType === "Earned" ? "credit" : "debit"]
           )}
         >
           <Icon name={icon as IconName} className="size-6" />
         </div>
 
         <div className="flex flex-col flex-1">
-          <div className=" flex justify-between">
+          <div className="flex justify-between">
             <div className="flex-1">
               <div className="font-bold text-lg text-[#183484] leading-tight">
                 {title}
@@ -117,20 +130,22 @@ export const HistoryCard: React.FC<HistoryCardProps> = ({
               <span
                 className={clsx(
                   "font-bold text-lg leading-none",
-                  status === "credit" ? "text-[#0BB35A]" : "text-[#EF4444]"
+                  transactionType === "Earned"
+                    ? "text-[#0BB35A]"
+                    : "text-[#EF4444]"
                 )}
               >
-                {status === "credit" ? "+" : "-"}
+                {transactionType === "Earned" ? "+" : "-"}
                 {points}
               </span>
               <span className="text-[#6B7280] text-xs">Points</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 mt-3 pt-2 border-t border-[#E3E7EF]">
+          <div className="flex items-center gap-2 mt-2 pt-2 border-t border-[#E3E7EF]">
             <Calendar className="w-4 h-4 text-[#8E97A8]" />
             <span className="text-[#8E97A8] text-sm">
-              {dayjs(date).format("MMM D")}
+              {dayjs(transactionDate).format("MMM D")}
             </span>
           </div>
         </div>

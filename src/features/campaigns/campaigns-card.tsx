@@ -16,7 +16,8 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import { useState } from "react";
-import { ProgramDetails } from "./program-details";
+import { CampaignSheet } from "./campaign-sheet";
+import { useRouter } from "next/navigation";
 
 export interface ProgramDetails {
   label: string;
@@ -32,7 +33,6 @@ interface CampaignsCardProps {
     duration: string;
     rank: string | undefined;
     isQualified: boolean;
-    coupons: string;
     flickpoints: string;
     programsComplete: number;
     programsTotal: number;
@@ -43,6 +43,7 @@ interface CampaignsCardProps {
 export const CampaignsCard: React.FC<CampaignsCardProps> = ({
   data: campaignData,
 }) => {
+  const router = useRouter();
   const [programSheetOpen, setProgramSheetOpen] = useState(false);
   const [selectedProgram, setSelectedProgram] = useState<ProgramDetails | null>(
     null
@@ -63,6 +64,7 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
       <Card
         className="overflow-hidden border border-slate-200 bg-white shadow-sm gap-0 p-0"
         style={{ boxShadow: "0px 2px 8px 0px rgba(7, 42, 114, 0.08)" }}
+        onClick={() => router.push(`/campaigns-details?id=${campaignData.id}`)}
       >
         <CardContent className="space-y-3 p-4">
           <div className="flex items-start justify-between">
@@ -94,6 +96,15 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
                   ? "bg-[#D1FAE5] text-[#0BB35A]"
                   : "bg-[#FFF0D4] text-[#EA7B04]"
               )}
+              onClick={(e) => {
+                e.stopPropagation();
+                openSheet({
+                  label: "",
+                  complete: false,
+                  target: 0,
+                  current: 0,
+                });
+              }}
             >
               {campaignData.isQualified ? (
                 <CircleCheckBig className="size-4!" />
@@ -135,11 +146,7 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
                 <CarouselContent className="-ml-2">
                   {campaignData.programItems.map((item) => (
                     <CarouselItem key={item.label} className="pl-2 basis-auto!">
-                      <button
-                        type="button"
-                        onClick={() => openSheet(item)}
-                        className="w-full text-left"
-                      >
+                      <button type="button" className="w-full text-left">
                         <Badge
                           className={clsx(
                             "gap-1.5 w-full justify-start border-0 px-2.5 py-1.5 text-xs rounded-full whitespace-nowrap cursor-pointer",
@@ -167,13 +174,13 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
               </Carousel>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-2 text-sm">
-            <span className="flex flex-col bg-[#F9FAFB] rounded-xl p-2 gap-1">
+          <div className="grid grid-cols-1 gap-2 text-sm">
+            {/* <span className="flex flex-col bg-[#F9FAFB] rounded-xl p-2 gap-1">
               <span className="text-slate-500 font-light text-xs">Coupons</span>
               <span className="font-bold text-[#8B5CF6]">
                 {campaignData.coupons}
               </span>
-            </span>
+            </span> */}
             <span className="flex flex-col bg-[#F9FAFB] rounded-xl p-2 gap-1">
               <span className="text-slate-500 font-light text-xs">
                 Flickpoints
@@ -186,7 +193,7 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
         </CardContent>
       </Card>
 
-      <ProgramDetails
+      <CampaignSheet
         open={programSheetOpen}
         toggle={closeSheet}
         data={

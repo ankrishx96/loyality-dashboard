@@ -1,11 +1,21 @@
-import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Sparkles, Ticket, TrendingDown, TrendingUp } from "lucide-react";
 import { useMemo, useState } from "react";
 
 interface OverviewCardProps {
   callback: (type: "flickpoints" | "coupons") => void;
+  data: {
+    totalPoints: number;
+    earnedPoints: number;
+    redeemedPoints: number;
+  };
+  isLoading: boolean;
 }
-export const OverviewCard: React.FC<OverviewCardProps> = ({ callback }) => {
+export const OverviewCard: React.FC<OverviewCardProps> = ({
+  callback,
+  data,
+  isLoading = false,
+}) => {
   const [cardType, setCardType] = useState<"flickpoints" | "coupons">(
     "flickpoints"
   );
@@ -19,14 +29,14 @@ export const OverviewCard: React.FC<OverviewCardProps> = ({ callback }) => {
     redeemedCouponsCount,
   } = useMemo(() => {
     return {
-      totalPoints: 18750,
-      earnedPoints: 15300,
-      redeemedPoints: 10500,
-      couponsCount: 5,
-      earnedCouponsCount: 3,
-      redeemedCouponsCount: 2,
+      totalPoints: data?.totalPoints,
+      earnedPoints: data?.earnedPoints,
+      redeemedPoints: data?.redeemedPoints,
+      couponsCount: 0,
+      earnedCouponsCount: 0,
+      redeemedCouponsCount: 0,
     };
-  }, []);
+  }, [data]);
 
   const handleCardTypeChange = (type: "flickpoints" | "coupons") => {
     callback(type);
@@ -56,12 +66,18 @@ export const OverviewCard: React.FC<OverviewCardProps> = ({ callback }) => {
               Total {cardType === "flickpoints" ? "FlickPoints" : "Coupons"}
             </div>
             <div className="text-white text-3xl font-bold leading-tight">
-              {cardType === "flickpoints" ? totalPoints : couponsCount}
+              {isLoading ? (
+                <Skeleton className="h-[35px] w-[100px] rounded-md" />
+              ) : cardType === "flickpoints" ? (
+                totalPoints
+              ) : (
+                couponsCount
+              )}
             </div>
           </div>
         </div>
 
-        {cardType === "flickpoints" ? (
+        {/* {cardType === "flickpoints" ? (
           <Button
             onClick={() => handleCardTypeChange("coupons")}
             className="flex items-center gap-1 bg-white/10 border border-white/10 rounded-full text-white font-light hover:bg-white/20 transition-colors focus:outline-none focus:ring-2 focus:ring-white"
@@ -81,7 +97,7 @@ export const OverviewCard: React.FC<OverviewCardProps> = ({ callback }) => {
             </div>
             FlickPoints
           </Button>
-        )}
+        )} */}
       </div>
 
       <div className="flex gap-4">
@@ -91,7 +107,13 @@ export const OverviewCard: React.FC<OverviewCardProps> = ({ callback }) => {
             Earned
           </span>
           <span className="text-white text-md font-bold">
-            {cardType === "flickpoints" ? earnedPoints : earnedCouponsCount}
+            {isLoading ? (
+              <Skeleton className="h-[20px] w-[50px] rounded-md" />
+            ) : cardType === "flickpoints" ? (
+              earnedPoints
+            ) : (
+              earnedCouponsCount
+            )}
           </span>
         </div>
 
@@ -101,7 +123,13 @@ export const OverviewCard: React.FC<OverviewCardProps> = ({ callback }) => {
             Redeemed
           </span>
           <span className="text-white text-md font-bold">
-            {cardType === "flickpoints" ? redeemedPoints : redeemedCouponsCount}
+            {isLoading ? (
+              <Skeleton className="h-[20px] w-[50px] rounded-md" />
+            ) : cardType === "flickpoints" ? (
+              redeemedPoints
+            ) : (
+              redeemedCouponsCount
+            )}
           </span>
         </div>
       </div>

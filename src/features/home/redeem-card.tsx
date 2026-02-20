@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CreditCard, ShoppingBag } from "lucide-react";
@@ -23,7 +24,12 @@ export const RedeemCard = () => {
     >
       <CardHeader className="gap-0 p-0">
         <CardTitle className="text-lg font-semibold text-[#072A72]">
-          Redeem Your Points
+          <div className="flex items-center justify-between gap-2">
+            <span>Redeem Your Points</span>
+            <Badge className="rounded-full border-0 bg-[#FFE9C2] text-[#B86B0C] px-2 py-1 font-semibold">
+              Coming Soon
+            </Badge>
+          </div>
         </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-row gap-3 p-0">

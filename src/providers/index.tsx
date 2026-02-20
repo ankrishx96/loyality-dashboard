@@ -4,8 +4,8 @@ import { NetworkStatusProvider } from "@/context/NetworkStatus";
 import { ReactNode } from "react";
 import QueryProvider from "./QueryProvider";
 import ReduxProvider from "./ReduxProvider";
+import UserProvider from "./UserProvider";
 import { ThemeProvider } from "./ThemeProvider";
-import UserInitializer from "./UserInitializer";
 interface ProvidersProps {
   children: ReactNode;
 }
@@ -21,7 +21,7 @@ export const Providers = ({ children }: ProvidersProps) => {
       <QueryProvider>
         <NetworkStatusProvider>
           <ReduxProvider>
-            <UserInitializer>{children}</UserInitializer>
+            <UserProvider>{children}</UserProvider>
           </ReduxProvider>
         </NetworkStatusProvider>
       </QueryProvider>

@@ -26,9 +26,9 @@ export const CampaignsDetailsFeature = ({
   const router = useRouter();
 
   const tabList = [
-    { value: "overview", label: "Overview" },
-    { value: "leaderboard", label: "Leaderboard" },
-    { value: "help", label: "Help" },
+    { value: "overview", label: "Overview", disabled: false },
+    { value: "leaderboard", label: "Leaderboard", disabled: true },
+    { value: "help", label: "Help", disabled: true },
   ] as const;
 
   const { campaignCardsData } = useMemo(() => {
@@ -103,6 +103,7 @@ export const CampaignsDetailsFeature = ({
                 "data-[state=active]:bg-white data-[state=active]:text-[#0D50D8] data-[state=active]:shadow-none data-[state=active]:font-semibold",
                 "data-[state=inactive]:text-[#6B7280] data-[state=inactive]:hover:text-slate-700"
               )}
+              disabled={tab?.disabled ?? false}
             >
               {tab.label}
             </TabsTrigger>

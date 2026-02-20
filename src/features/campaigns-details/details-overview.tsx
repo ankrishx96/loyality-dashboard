@@ -1,6 +1,6 @@
 import Icon from "@/components/common/Icon";
 import dayjs from "dayjs";
-import { Gift, Star } from "lucide-react";
+import { Flame, Gift, Star } from "lucide-react";
 import type { IconName } from "lucide-react/dynamic";
 import { useMemo } from "react";
 import { useCountdown } from "./use-countdown";
@@ -47,8 +47,22 @@ export const DetailsOverview = () => {
       <div className="mt-4 grid grid-cols-2 gap-3">
         <div className="rounded-xl bg-white/10 p-3">
           <div className="flex items-center gap-1.5 text-[#9CA3AF]">
+            <Flame className="size-4 text-[#F8FF20]" strokeWidth={2} />
+            <span className="text-[10px] font-light uppercase tracking-wide text-white/70">
+              Your Rank
+            </span>
+          </div>
+          <div className="mt-2 flex items-baseline justify-between gap-2">
+            <div className="space-y-2">
+              <p className="text-xl font-bold">#10</p>
+              <p className="text-[10px] text-white/60">of 250</p>
+            </div>
+          </div>
+        </div>
+        <div className="rounded-xl bg-white/10 p-3">
+          <div className="flex items-center gap-1.5 text-[#9CA3AF]">
             <Star className="size-4 text-[#FFAA0E]" strokeWidth={2} />
-            <span className="text-[10px] font-medium uppercase tracking-wide text-white/70">
+            <span className="text-[10px] font-light uppercase tracking-wide text-white/70">
               FlickPoints
             </span>
           </div>
@@ -60,26 +74,6 @@ export const DetailsOverview = () => {
             <div className="text-right space-y-2">
               <p className="text-xl font-bold text-[#A7BAE4]">
                 {campaignData.potentialData?.flickpoints ?? "--"}
-              </p>
-              <p className="text-[10px] text-white/60">Potential</p>
-            </div>
-          </div>
-        </div>
-        <div className="rounded-xl bg-white/10 p-3">
-          <div className="flex items-center gap-1.5 text-[#9CA3AF]">
-            <Gift className="size-4 text-[#F9FAFB]" strokeWidth={2} />
-            <span className="text-[10px] font-medium uppercase tracking-wide text-white/70">
-              Coupons
-            </span>
-          </div>
-          <div className="mt-2 flex items-baseline justify-between gap-2">
-            <div className="space-y-2">
-              <p className="text-xl font-bold">{campaignData.coupons}</p>
-              <p className="text-[10px] text-white/60">Earned</p>
-            </div>
-            <div className="text-right space-y-2">
-              <p className="text-xl font-bold text-[#A7BAE4]">
-                {campaignData.potentialData?.coupons ?? "--"}
               </p>
               <p className="text-[10px] text-white/60">Potential</p>
             </div>

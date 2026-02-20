@@ -1,3 +1,4 @@
+import { fetchCampaignRules } from "@/api/campaign";
 import Icon from "@/components/common/Icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -7,15 +8,46 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
+import { useUser } from "@/store/features/user/useUser";
+import { getErrorFromApi } from "@/utils/helperFunctions";
+import { useQuery } from "@tanstack/react-query";
 import clsx from "clsx";
 import { Award, Check, Clock } from "lucide-react";
 import type { IconName } from "lucide-react/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
+import { toast } from "sonner";
 
 export const ActiveCampaignsCard = () => {
   const router = useRouter();
+
+  const { user, selectedOutletId } = useUser();
+  const { data: activeCampaignsDataNew, isLoading: isActiveCampaignsLoading } =
+    useQuery({
+      queryKey: ["active-campaigns", selectedOutletId],
+      queryFn: async () => {
+        try {
+          const res = await fetchCampaignRules({
+            outletId: selectedOutletId!,
+            companyId: user?.companyId,
+          });
+          return res?.data;
+        } catch (error: any) {
+          toast.error(getErrorFromApi(error));
+          return {};
+        }
+      },
+      enabled: selectedOutletId != null,
+    });
+
+  const abc = {
+    name: activeCampaignsDataNew?.displayName,
+    programs: activeCampaignsDataNew?.criterias,
+  };
+
+  console.log(activeCampaignsDataNew);
+
   const { activeCampaignsData, viewAllUrl } = useMemo(() => {
     return {
       viewAllUrl: "/campaigns",
@@ -32,7 +64,7 @@ export const ActiveCampaignsCard = () => {
             { label: "Volume Milestone", complete: true },
             { label: "Daily Target", complete: false },
           ],
-          coupons: "04",
+          // coupons: "04",
           flickpoints: "420",
           icon: "trophy",
         },
@@ -47,7 +79,7 @@ export const ActiveCampaignsCard = () => {
             { label: "Daily Target", complete: true },
             { label: "Weekly Bonus", complete: false },
           ],
-          coupons: "04",
+          // coupons: "04",
           flickpoints: "320",
           icon: "infinity",
         },
@@ -170,15 +202,15 @@ export const ActiveCampaignsCard = () => {
                       </Carousel>
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 text-sm">
-                    <span className="flex flex-col bg-[#F9FAFB] rounded-xl p-2 gap-1">
+                  <div className="grid grid-cols-1 gap-2 text-sm">
+                    {/* <span className="flex flex-col bg-[#F9FAFB] rounded-xl p-2 gap-1">
                       <span className="text-slate-500 font-light text-xs">
                         Coupons
                       </span>
                       <span className="font-bold text-[#8B5CF6]">
                         {campaign.coupons}
                       </span>
-                    </span>
+                    </span> */}
                     <span className="flex flex-col bg-[#F9FAFB] rounded-xl p-2 gap-1">
                       <span className="text-slate-500 font-light text-xs">
                         Flickpoints

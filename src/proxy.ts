@@ -26,7 +26,7 @@ export function proxy(request: NextRequest) {
       return NextResponse.redirect(new URL("/", request.url));
     }
   } else {
-    const hasValidAuth = faToken && parsedFaUser?.id;
+    const hasValidAuth = faToken && parsedFaUser?.phoneNumber;
 
     if (!hasValidAuth) {
       const response = NextResponse.redirect(new URL("/login", request.url));

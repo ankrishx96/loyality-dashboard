@@ -1,12 +1,37 @@
 import { useCallback, useMemo } from "react";
 import { useAppDispatch, useAppSelector } from "../../../store/hooks";
-import { fetchUserProfile, logoutUser as logout } from "./userSlice";
+import type { LoginOutlet } from "./types";
+import { setSelectedOutletId as setSelectedOutletIdAction } from "../outlet/outletSlice";
+import { logoutUser as logout, setUser } from "./userSlice";
 
 export const useUser = () => {
   const dispatch = useAppDispatch();
-
-  // Selectors
   const user = useAppSelector((state) => state.user.user);
+  const selectedOutletId = useAppSelector(
+    (state) => state.outlet.selectedOutletId
+  );
+
+  const setUserAction = useCallback(
+    (user: any) => {
+      dispatch(setUser(user));
+      dispatch(setSelectedOutletIdAction(user?.outlets?.[0]?.outletId ?? null));
+    },
+    [dispatch]
+  );
+
+  const outlets = useMemo(() => user?.outlets ?? [], [user?.outlets]);
+
+  const selectedOutlet = useMemo<LoginOutlet | null>(
+    () => outlets.find((o) => o.outletId === selectedOutletId) ?? null,
+    [outlets, selectedOutletId]
+  );
+
+  const setSelectedOutletId = useCallback(
+    (outletId: number | null) => {
+      dispatch(setSelectedOutletIdAction(outletId));
+    },
+    [dispatch]
+  );
 
   const userInitials = useMemo(() => {
     if (!user?.name) return "";
@@ -17,30 +42,18 @@ export const useUser = () => {
     ).toUpperCase();
   }, [user]);
 
-  const isGlobalCompany = useMemo(() => user?.isGlobalCompany || false, [user]);
-
-  const isAdminUser = useMemo(
-    () => user && [0, 3].includes(Number(user.portalUserRole)),
-    [user]
-  );
-
-  // Actions
-  const fetchUser = useCallback(async () => {
-    await dispatch(fetchUserProfile());
-  }, [dispatch]);
-
   const logoutUser = useCallback(async () => {
     await dispatch(logout());
   }, [dispatch]);
 
   return {
-    // State
     user,
     userInitials,
-    isGlobalCompany,
-    isAdminUser,
-    // Actions
-    fetchUser,
+    setUserAction,
     logoutUser,
+    outlets,
+    selectedOutletId,
+    selectedOutlet,
+    setSelectedOutletId,
   };
 };
