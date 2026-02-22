@@ -17,10 +17,6 @@ import { useMemo, useState } from "react";
 
 const ROUTES_WITHOUT_HEADER = ["/campaigns-details", "/campaigns", "/history"];
 
-const PROGRAM_OPTIONS = [
-  { value: "flickpoints", label: "FlickPoints", sublabel: "By Fieldassist" },
-];
-
 export const Layout = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
   const router = useRouter();
@@ -35,7 +31,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
 
   const hideHeader = useMemo(
     () => ROUTES_WITHOUT_HEADER.some((route) => pathname?.startsWith(route)),
-    [pathname]
+    [pathname],
   );
 
   const redirectToProfile = () => {
@@ -47,8 +43,8 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       {!hideHeader && (
         <header className="bg-background flex justify-between items-center px-6 py-3 border-b min-w-0">
           <div className="flex items-center gap-2">
-            {selectedOutlet?.companyLogo ?? user?.companyLogo ? (
-              <div className="relative size-8 rounded-lg overflow-hidden shrink-0">
+            {(selectedOutlet?.companyLogo ?? user?.companyLogo) ? (
+              <div className="relative size-9 rounded-lg overflow-hidden shrink-0">
                 <Image
                   src={selectedOutlet?.companyLogo ?? user?.companyLogo ?? ""}
                   alt={
@@ -77,14 +73,14 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
               }
             >
               <SelectTrigger className="w-auto min-w-[100px] border-none gap-2 px-0 pt-0.5 items-start bg-transparent shadow-none focus:ring-0 focus:ring-offset-0 hover:bg-slate-50">
-                <div className="flex flex-col items-start text-left">
-                  <span className="text-[#072A72] font-semibold text-sm leading-tight">
+                <div className="flex flex-col items-start text-left gap-0.5">
+                  <span className="text-[#072A72] font-semibold text-[0.9rem] leading-tight">
                     {selectedOutlet?.companyName ??
                       selectedOutlet?.shopName ??
                       "Select company"}
                   </span>
                   <span className="text-xs text-[#6B7280] leading-tight">
-                    By Fieldassist
+                    by FieldAssist
                   </span>
                 </div>
               </SelectTrigger>

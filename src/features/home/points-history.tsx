@@ -85,7 +85,7 @@ export const PointsHistory = () => {
                   "flex size-11 shrink-0 items-center justify-center rounded-full text-white",
                   item?.transactionType === "Earned"
                     ? transactionStatusConfig.credit
-                    : transactionStatusConfig.debit
+                    : transactionStatusConfig.debit,
                 )}
               >
                 <Icon
@@ -127,7 +127,7 @@ export const PointsHistory = () => {
             >
               <span
                 className={clsx(
-                  "flex size-11 shrink-0 items-center justify-center rounded-full text-white"
+                  "flex size-11 shrink-0 items-center justify-center rounded-full text-white",
                 )}
               >
                 <Skeleton className="size-11 rounded-full" />
@@ -150,6 +150,12 @@ export const PointsHistory = () => {
               </div>
             </div>
           ))}
+
+        {!isPointsHistoryLoading && pointsHistoryItems?.length === 0 && (
+          <div className="px-4 py-8 text-center text-slate-500 font-medium">
+            No points history found
+          </div>
+        )}
       </CardContent>
     </Card>
   );
