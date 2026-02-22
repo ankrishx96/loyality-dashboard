@@ -18,9 +18,9 @@ export const HistoryFeature = () => {
     "flickpoints"
   );
 
-  const [filters, setFilters] = useState({
+  const [filters, setFilters] = useState<any>({
     overview: "all",
-    tab: "week",
+    tab: undefined,
   });
 
   const router = useRouter();
@@ -85,20 +85,18 @@ export const HistoryFeature = () => {
 
   return (
     <div>
-      <div>
-        <div
-          className="flex items-center gap-2 px-4 py-5 border-b cursor-pointer"
-          onClick={() => router.back()}
-          role="button"
-          aria-label="Back to campaigns"
-        >
-          <span className="flex items-center">
-            <ChevronLeft className="size-6 text-[#072A72]" />
-          </span>
-          <span className="text-[#072A72] text-2xl font-bold leading-[1.2]">
-            Points History
-          </span>
-        </div>
+      <div
+        className="flex items-center gap-2 px-4 py-5 border-b cursor-pointer"
+        onClick={() => router.back()}
+        role="button"
+        aria-label="Back to campaigns"
+      >
+        <span className="flex items-center">
+          <ChevronLeft className="size-6 text-[#072A72]" />
+        </span>
+        <span className="text-[#072A72] text-2xl font-bold leading-[1.2]">
+          Points History
+        </span>
       </div>
 
       <OverviewCard
@@ -111,12 +109,12 @@ export const HistoryFeature = () => {
         isLoading={isPointsHistoryLoading}
       />
 
-      <div className="relative -top-10 -mb-[1rem] w-[90%] mx-auto">
+      <div className="relative -top-9 -mb-4 px-4 mx-auto">
         <Filters filters={filters} setFilters={setFilters} />
       </div>
 
-      <div className="space-y-4 px-4 pb-6">
-        <section className="space-y-2">
+      <div className="space-y-4 px-4 pt-3 pb-6">
+        <section className="space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-[#072A72]">
               {viewType === "flickpoints"
@@ -145,21 +143,9 @@ export const HistoryFeature = () => {
               />
             ))
           ) : (
-            <div className="bg-white rounded-2xl shadow-md px-8 py-10 flex flex-col items-center w-full border border-[#ECECEC]">
-              <span className="mb-4 flex items-center justify-center rounded-full bg-[#F5F6F8] p-4">
-                <FileText className="size-8 text-[#9CA3AF]" />
-              </span>
-              <h3 className="text-xl font-semibold text-[#183484] mb-2">
-                Nothing here yet
-              </h3>
-              <p className="text-sm text-[#6B7280] mb-2 text-center">
-                No {viewType === "flickpoints" ? "transactions" : "coupons"} to
-                display at this moment.
-              </p>
-              <span className="text-xs text-[#B0B8C5]">
-                Your history will appear here when you start earning or
-                redeeming.
-              </span>
+            <div className="px-4 py-8 text-center text-slate-500 font-medium">
+              No {viewType === "flickpoints" ? "transactions" : "coupons"} to
+              display at this moment.
             </div>
           )}
         </section>

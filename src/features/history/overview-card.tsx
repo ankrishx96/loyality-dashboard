@@ -44,7 +44,7 @@ export const OverviewCard: React.FC<OverviewCardProps> = ({
   };
 
   return (
-    <div className="bg-linear-to-b from-[#0D50D8] via-[#0B42B8] to-[#072A72] px-4 py-6 flex flex-col gap-6 shadow-lg min-h-65">
+    <div className="bg-linear-to-b from-[#0D50D8] via-[#0B42B8] to-[#072A72] px-4 py-6 flex flex-col gap-6 shadow-lg min-h-60">
       <div className="flex justify-between items-center">
         <div className="flex gap-3 items-center">
           {cardType === "coupons" ? (

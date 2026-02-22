@@ -24,6 +24,9 @@ type SlabUi = {
   showIcon: boolean;
   borderClass: string;
   bgClass: string;
+  shadowClass: string;
+  rowValueColor: string;
+  rowLabelColor: string;
   rows: SlabRowUi[];
 };
 
@@ -35,8 +38,26 @@ const ROLE_SUBTITLE: Record<SlabRole, string> = {
 
 const ROLE_BG: Record<SlabRole, string> = {
   current: "bg-white",
-  previous: "bg-sky-50",
-  next: "bg-slate-100",
+  previous: "bg-[#EAF5FF]",
+  next: "bg-[#FAFAFA]",
+};
+
+const ROLE_ROW_BG: Record<SlabRole, string> = {
+  current: "bg-[#EFF6FF]",
+  previous: "bg-[#F0F8FF]",
+  next: "bg-[#F0F8FF]",
+};
+
+const ROLE_ROW_VALUE_COLOR: Record<SlabRole, string> = {
+  current: "text-[#072A72]",
+  previous: "text-[#072A7299]",
+  next: "text-[#072A72]",
+};
+
+const ROLE_ROW_LABEL_COLOR: Record<SlabRole, string> = {
+  current: "text-[#6B7280]",
+  previous: "text-[#6B728099]",
+  next: "text-[#6B7280]",
 };
 
 function slabToUi(
@@ -58,18 +79,21 @@ function slabToUi(
     isCurrent,
     showIcon: isCurrent,
     borderClass: isCurrent ? "border-[#0042C9]" : "border-slate-200",
+    shadowClass: isCurrent ? "drop-shadow-xl" : "shadow-none",
     bgClass: ROLE_BG[role],
+    rowValueColor: ROLE_ROW_VALUE_COLOR[role],
+    rowLabelColor: ROLE_ROW_LABEL_COLOR[role],
     rows: [
       {
         label: "Reward :",
         value:
           slab.calculationText ?? `${slab.rewardQuantity} ${slab.rewardName}`,
-        rowBg: "bg-[#F0F8FF]",
+        rowBg: ROLE_ROW_BG[role],
       },
       {
         label: "Reward Type :",
         value: slab.rewardName ?? "—",
-        rowBg: "bg-[#EFF6FF]",
+        rowBg: ROLE_ROW_BG[role],
       },
     ],
   };
@@ -87,7 +111,7 @@ function mapSlabsToUi(
 function SlabCard({ slab }: { slab: SlabUi }) {
   return (
     <div
-      className={`rounded-xl border ${slab.borderClass} ${slab.bgClass} p-4 shadow-sm space-y-3`}
+      className={`rounded-2xl border ${slab.borderClass} ${slab.bgClass} px-6 py-5 ${slab.shadowClass} space-y-3`}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -97,8 +121,8 @@ function SlabCard({ slab }: { slab: SlabUi }) {
             </div>
           )}
           <div>
-            <p className="font-bold text-[#072A72]">{slab.title}</p>
-            <p className="text-sm text-[#000000]">{slab.subtitle}</p>
+            <p className="font-semibold text-[#072A72]">{slab.title}</p>
+            <p className="text-[0.9rem] text-[#000000]">{slab.subtitle}</p>
           </div>
         </div>
         {slab.badge === "Achieved" && (
@@ -113,8 +137,10 @@ function SlabCard({ slab }: { slab: SlabUi }) {
             key={rowIdx}
             className={`flex justify-between text-sm ${row.rowBg} p-3 rounded-md`}
           >
-            <span className="text-[#6B7280] font-semibold">{row.label}</span>
-            <span className="font-semibold text-[#072A72]">
+            <span className={`font-semibold ${slab.rowLabelColor}`}>
+              {row.label}
+            </span>
+            <span className={`font-bold ${slab.rowValueColor}`}>
               {row.value
                 .split(/(\*\*.*?\*\*)/g)
                 .map((part: string, i: number) =>
@@ -175,7 +201,7 @@ export function RewardDetails({
     <Sheet open={open} onOpenChange={toggle}>
       <SheetContent
         side="bottom"
-        className="rounded-t-2xl border-0 px-4 pb-8 pt-2 max-h-[88vh] flex flex-col overflow-y-auto [&>button]:hidden"
+        className="rounded-t-2xl border-0 px-6 pb-8 pt-2 max-h-[88vh] flex flex-col overflow-y-auto [&>button]:hidden"
       >
         <div className="mx-auto my-2 h-2 w-20 shrink-0 rounded-full bg-[#ECEFF4]" />
 

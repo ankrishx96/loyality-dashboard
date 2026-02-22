@@ -33,24 +33,24 @@ export const ProfileFeature = () => {
         userName: user?.name,
         companyName: outlet?.companyName ?? user?.companyName,
         companyLogo: outlet?.companyLogo ?? user?.companyLogo,
-        tier: "Gold",
+        tier: undefined,
         memberSince: "January 2024",
         points: "18,750",
         orders: "342",
         contact: [
-          {
-            label: "Email",
-            value: user?.email ?? outlet?.email,
-            icon: Mail,
-            iconColor: "text-[#0D50D8]",
-            iconBg: "bg-[#EFF6FF]",
-          },
           {
             label: "Phone",
             value: user?.phoneNumber,
             icon: Phone,
             iconColor: "text-[#0BB35A]",
             iconBg: "bg-[#F0FDF4]",
+          },
+          {
+            label: "Email",
+            value: user?.email ?? outlet?.email,
+            icon: Mail,
+            iconColor: "text-[#0D50D8]",
+            iconBg: "bg-[#EFF6FF]",
           },
           {
             label: "Store Address",
@@ -99,14 +99,18 @@ export const ProfileFeature = () => {
               {profileData.storeName}
             </h1>
             {profileData.companyName && (
-              <p className="text-sm text-white/90 truncate">{profileData.companyName}</p>
+              <p className="text-sm text-white/90 truncate">
+                {profileData.companyName}
+              </p>
             )}
             <p className="text-sm text-white/90">{profileData.userName}</p>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFB020] px-2.5 py-1 text-[0.7rem] font-semibold text-white">
-                <Star className="size-3" />
-                {profileData.tier} Tier
-              </span>
+              {profileData?.tier && (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFB020] px-2.5 py-1 text-[0.7rem] font-semibold text-white">
+                  <Star className="size-3" />
+                  {profileData?.tier} Tier
+                </span>
+              )}
               <span className="text-[0.8rem] font-light text-white/60">
                 Member since {profileData.memberSince}
               </span>
@@ -163,9 +167,7 @@ export const ProfileFeature = () => {
 
       {/* Contact Information */}
       <div className="mt-6 space-y-3">
-        <h2 className="text-base font-bold text-[#072A72]">
-          Contact Information
-        </h2>
+        <h2 className="text-base font-bold text-[#072A72]">Account</h2>
         <Card className="rounded-2xl border-[#ECECEC] border shadow-sm overflow-hidden bg-white p-0 gap-0">
           <CardContent className="p-0">
             {profileData.contact.map((item, index) => {
@@ -204,7 +206,7 @@ export const ProfileFeature = () => {
         <Button
           variant="outline"
           onClick={handleLogout}
-          className="w-full h-12 rounded-xl border-2 border-[#EF4444] bg-white text-[#EF4444] font-semibold hover:bg-[#FEF2F2] hover:text-[#EF4444] hover:border-[#EF4444]"
+          className="w-full text-md h-15 rounded-xl text-white bg-[#EF4444] font-semibold hover:bg-[#FEF2F2] hover:text-[#EF4444] hover:border-[#EF4444]"
         >
           <LogOut className="size-5" />
           Logout

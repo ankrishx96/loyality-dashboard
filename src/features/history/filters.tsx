@@ -17,9 +17,9 @@ const timeOptions = [
 interface FiltersProps {
   filters: {
     overview: string;
-    tab: string;
+    tab?: string;
   };
-  setFilters: (filters: FiltersProps["filters"]) => void;
+  setFilters: (filters: { overview: string; tab?: string }) => void;
 }
 
 export const Filters: React.FC<FiltersProps> = ({ filters, setFilters }) => {
@@ -35,7 +35,7 @@ export const Filters: React.FC<FiltersProps> = ({ filters, setFilters }) => {
               "flex-1 font-semibold rounded-full px-5 py-2 text-sm",
               filters.overview === opt.value
                 ? "bg-[#0D50D8] text-white"
-                : "bg-[#F3F4F6] text-[#8E97A8] hover:bg-[#EDEFF3]"
+                : "bg-[#F3F4F6] text-[#6B7280] hover:bg-[#EDEFF3]"
             )}
           >
             {opt.label}
@@ -43,9 +43,9 @@ export const Filters: React.FC<FiltersProps> = ({ filters, setFilters }) => {
         ))}
       </div>
 
-      <div className="flex gap-3 items-center">
+      <div className="flex gap-2 items-center">
         <div className="flex items-center justify-center text-[#8E97A8]">
-          <Calendar className="size-4 ml-2" />
+          <Calendar className="size-4 ml-2" strokeWidth={2} />
         </div>
         <div className="flex gap-2 flex-1">
           {timeOptions.map((opt) => (
@@ -54,7 +54,7 @@ export const Filters: React.FC<FiltersProps> = ({ filters, setFilters }) => {
               onClick={() => setFilters({ ...filters, tab: opt.value })}
               variant="ghost"
               className={clsx(
-                "rounded-full px-3 h-7 text-xs font-semibold",
+                "rounded-full px-3 h-7 text-[0.8rem] font-semibold",
                 filters.tab === opt.value
                   ? "bg-white text-[#0D50D8] border border-[#E1E6F0] shadow-sm"
                   : "text-[#6B7280] bg-transparent hover:bg-[#F6F7FA]"
