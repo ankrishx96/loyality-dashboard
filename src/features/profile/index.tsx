@@ -22,7 +22,7 @@ import { useMemo } from "react";
 export const ProfileFeature = () => {
   const router = useRouter();
 
-  const { user, selectedOutlet, logoutUser } = useUser();
+  const { user, selectedOutlet, displayName, logoutUser } = useUser();
 
   const outlet = selectedOutlet ?? user?.outlets?.[0];
 
@@ -30,7 +30,7 @@ export const ProfileFeature = () => {
     () => ({
       profileData: {
         storeName: outlet?.shopName ?? user?.shopName,
-        userName: user?.name,
+        userName: displayName ?? user?.name,
         companyName: outlet?.companyName ?? user?.companyName,
         companyLogo: outlet?.companyLogo ?? user?.companyLogo,
         tier: undefined,
@@ -62,7 +62,7 @@ export const ProfileFeature = () => {
         ],
       },
     }),
-    [user, outlet]
+    [user, outlet, displayName]
   );
 
   const handleLogout = async () => await logoutUser();

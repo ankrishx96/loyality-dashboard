@@ -10,7 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useUser } from "@/store/features/user/useUser";
-import { Sparkles, Store } from "lucide-react";
+import { Sparkles, Store, User } from "lucide-react";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -110,7 +110,11 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                 onClick={redirectToProfile}
               >
                 <AvatarFallback className="bg-linear-to-b from-[#0D50D8] to-[#072A72] text-primary-foreground font-bold">
-                  {userInitials}
+                  {userInitials ? (
+                    userInitials
+                  ) : (
+                    <User className="size-5 text-white" aria-hidden />
+                  )}
                 </AvatarFallback>
               </Avatar>
             )}
