@@ -18,7 +18,6 @@ export const UserProvider = ({ children }: UserInitializerProps) => {
     (async () => {
       try {
         const user = getUserInfoCookie();
-        console.log(user);
         if (user) {
           setUserAction(user);
         }

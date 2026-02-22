@@ -1,7 +1,9 @@
 import dayjs from "dayjs";
 import { useEffect, useState } from "react";
 
-export const useCountdown = (endDate: string) => {
+const PLACEHOLDER = "--";
+
+export const useCountdown = (endDate: string | undefined | null) => {
   const [remaining, setRemaining] = useState({
     days: 0,
     hours: 0,
@@ -9,8 +11,14 @@ export const useCountdown = (endDate: string) => {
     seconds: 0,
   });
   const [isEnded, setIsEnded] = useState(false);
+  const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
+    if (!endDate || !dayjs(endDate).isValid()) {
+      setIsReady(false);
+      return;
+    }
+    setIsReady(true);
     const tick = () => {
       const end = dayjs(endDate);
       const now = dayjs();
@@ -35,13 +43,16 @@ export const useCountdown = (endDate: string) => {
   const pad = (n: number) => String(n).padStart(2, "0");
   return {
     isEnded,
-    display: isEnded
-      ? { days: "00", hours: "00", minutes: "00", seconds: "00" }
-      : {
-          days: pad(remaining.days),
-          hours: pad(remaining.hours),
-          minutes: pad(remaining.minutes),
-          seconds: pad(remaining.seconds),
-        },
+    isReady,
+    display: !isReady
+      ? { days: PLACEHOLDER, hours: PLACEHOLDER, minutes: PLACEHOLDER, seconds: PLACEHOLDER }
+      : isEnded
+        ? { days: "00", hours: "00", minutes: "00", seconds: "00" }
+        : {
+            days: pad(remaining.days),
+            hours: pad(remaining.hours),
+            minutes: pad(remaining.minutes),
+            seconds: pad(remaining.seconds),
+          },
   };
 };

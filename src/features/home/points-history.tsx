@@ -20,7 +20,7 @@ const transactionStatusConfig = {
 export type TransactionType = "Earned" | "Redeemed";
 
 export const PointsHistory = () => {
-  const { user, selectedOutletId } = useUser();
+  const { user, selectedOutlet, selectedOutletId } = useUser();
   const { data: pointsHistoryData, isLoading: isPointsHistoryLoading } =
     useQuery({
       queryKey: ["recent-transactions", selectedOutletId],
@@ -28,7 +28,7 @@ export const PointsHistory = () => {
         try {
           const res = await getRecentTransactions({
             outletId: selectedOutletId!,
-            companyId: user?.companyId,
+            companyId: selectedOutlet?.companyId ?? user?.companyId,
           });
           return res?.data;
         } catch (error: any) {
@@ -47,7 +47,7 @@ export const PointsHistory = () => {
         description: `${item.title}: ${item.subtitle}`,
         transactionDate: item.transactionDate,
         points: item.points,
-        icon: "chart-line",
+        icon: item?.transactionType === "Earned" ? "trending-up" : "gift",
         transactionType: item?.transactionType as TransactionType,
       })),
     };
@@ -121,7 +121,10 @@ export const PointsHistory = () => {
 
         {isPointsHistoryLoading &&
           Array.from({ length: 3 }).map((_, index) => (
-            <div className="flex items-center gap-4 rounded-xl bg-[#F9FAFB] px-4 py-3">
+            <div
+              key={index}
+              className="flex items-center gap-4 rounded-xl bg-[#F9FAFB] px-4 py-3"
+            >
               <span
                 className={clsx(
                   "flex size-11 shrink-0 items-center justify-center rounded-full text-white"
@@ -130,20 +133,20 @@ export const PointsHistory = () => {
                 <Skeleton className="size-11 rounded-full" />
               </span>
               <div className="min-w-0 flex-1 space-y-2">
-                <p className="font-semibold text-[#072A72]">
+                <div className="font-semibold text-[#072A72]">
                   <Skeleton className="h-[18px] w-[110px] rounded-md" />
-                </p>
-                <p className="text-xs text-slate-500">
+                </div>
+                <div className="text-xs text-slate-500">
                   <Skeleton className="h-[14px] w-[70px] rounded-md" />
-                </p>
+                </div>
               </div>
               <div className="shrink-0 text-right space-y-2 flex flex-col items-end">
-                <p className="font-bold text-[#0BB35A]">
+                <div className="font-bold text-[#0BB35A]">
                   <Skeleton className="h-[16px] w-[50px] rounded-md" />
-                </p>
-                <p className="text-xs font-light text-slate-500">
+                </div>
+                <div className="text-xs font-light text-slate-500">
                   <Skeleton className="h-[10px] w-[25px] rounded-md" />
-                </p>
+                </div>
               </div>
             </div>
           ))}

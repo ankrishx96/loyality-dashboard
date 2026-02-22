@@ -19,7 +19,9 @@ const POINTS = {
 
 const CAMPAIGNS = {
   RULES: `${CAMPAIGNS_BASE}/rules`,
-  ACTIVITY_SUMMARY: `${CAMPAIGNS_BASE}/activity-summary`,
+  DETAILS: `${CAMPAIGNS_BASE}/details`,
+  ACTIVE_SUMMARY: `${CAMPAIGNS_BASE}/active-summary`,
+  ACTIVE_SUMMARY_YEARLY: `${CAMPAIGNS_BASE}/active-summary-yearly`,
 };
 export const PATHS = {
   AUTH,

@@ -16,7 +16,7 @@ import { toast } from "sonner";
 export const OverviewCard = () => {
   const router = useRouter();
 
-  const { user, selectedOutletId } = useUser();
+  const { user, selectedOutlet, selectedOutletId } = useUser();
 
   const { data: balanceData, isLoading: isBalanceLoading } = useQuery({
     queryKey: ["balance", selectedOutletId],
@@ -24,7 +24,7 @@ export const OverviewCard = () => {
       try {
         const res = await getBalance({
           outletId: selectedOutletId!,
-          companyId: user?.companyId,
+          companyId: selectedOutlet?.companyId ?? user?.companyId,
         });
         return res?.data;
       } catch (error: any) {
@@ -75,7 +75,9 @@ export const OverviewCard = () => {
       //     value: formatNumber(2),
       //   },
       // ],
-      activeCampaignsCount: formatNumber(3),
+      activeCampaignsCount: formatNumber(
+        balanceData?.data?.activeCampaignsCount ?? 0
+      ),
     };
   }, [balanceData]);
 
@@ -122,17 +124,20 @@ export const OverviewCard = () => {
       <CardContent className="space-y-4 p-0">
         <div className="grid grid-cols-3 gap-3">
           {pointSummary.map((item) => (
-            <div className="flex h-22 flex-col rounded-xl bg-white/10 p-3 border border-white/10">
+            <div
+              key={item.label}
+              className="flex h-22 flex-col rounded-xl bg-white/10 p-3 border border-white/10"
+            >
               <p className="text-[0.6rem] font-extralight uppercase tracking-wider text-white/80">
                 {item.label}
               </p>
-              <p className="mt-auto text-lg font-bold">
+              <div className="mt-auto text-lg font-bold">
                 {isBalanceLoading ? (
                   <Skeleton className="h-[18px] w-[60px] rounded-md" />
                 ) : (
                   item.value
                 )}
-              </p>
+              </div>
             </div>
           ))}
         </div>
@@ -157,7 +162,7 @@ export const OverviewCard = () => {
             <span className="size-2 rounded-full bg-[#0BB35A80]" />
             <span className="text-sm font-medium tracking-wide flex items-center gap-2 leading-none">
               {isBalanceLoading ? (
-                <Skeleton className="h-[15px] w-[20px] rounded-md inline-block" />
+                <span className="inline-block h-[15px] w-[20px] rounded-md bg-white/20 animate-pulse" />
               ) : (
                 activeCampaignsCount
               )}{" "}

@@ -12,80 +12,86 @@ import { useUser } from "@/store/features/user/useUser";
 import { getErrorFromApi } from "@/utils/helperFunctions";
 import { useQuery } from "@tanstack/react-query";
 import clsx from "clsx";
+import dayjs from "dayjs";
 import { Award, Check, Clock } from "lucide-react";
 import type { IconName } from "lucide-react/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import { toast } from "sonner";
+import { INFINITY_SLAB_TYPES } from "../campaigns-details/details-overview";
 
 export const ActiveCampaignsCard = () => {
   const router = useRouter();
 
-  const { user, selectedOutletId } = useUser();
-  const { data: activeCampaignsDataNew, isLoading: isActiveCampaignsLoading } =
+  const { user, selectedOutlet, selectedOutletId } = useUser();
+  const { data: activeCampaignsData, isLoading: isActiveCampaignsLoading } =
     useQuery({
-      queryKey: ["active-campaigns", selectedOutletId],
+      queryKey: ["campaigns", selectedOutletId],
       queryFn: async () => {
         try {
           const res = await fetchCampaignRules({
             outletId: selectedOutletId!,
-            companyId: user?.companyId,
+            companyId: selectedOutlet?.companyId ?? user?.companyId,
           });
-          return res?.data;
+          return res?.data || [];
         } catch (error: any) {
           toast.error(getErrorFromApi(error));
-          return {};
+          return { data: [] };
         }
       },
       enabled: selectedOutletId != null,
     });
 
-  const abc = {
-    name: activeCampaignsDataNew?.displayName,
-    programs: activeCampaignsDataNew?.criterias,
-  };
-
-  console.log(activeCampaignsDataNew);
-
-  const { activeCampaignsData, viewAllUrl } = useMemo(() => {
+  const { campaignsData, viewAllUrl } = useMemo(() => {
     return {
       viewAllUrl: "/campaigns",
-      activeCampaignsData: [
-        {
-          id: "campaign-one",
-          name: "Campaign One",
-          duration: "1mo",
-          rank: undefined,
-          programsComplete: 2,
-          programsTotal: 4,
-          programItems: [
-            { label: "Premium SKU Target", complete: true },
-            { label: "Volume Milestone", complete: true },
-            { label: "Daily Target", complete: false },
-          ],
-          // coupons: "04",
-          flickpoints: "420",
-          icon: "trophy",
-        },
-        {
-          id: "campaign-two",
-          name: "Campaign Two",
-          duration: "Daily",
-          rank: "12",
-          programsComplete: 1,
-          programsTotal: 3,
-          programItems: [
-            { label: "Daily Target", complete: true },
-            { label: "Weekly Bonus", complete: false },
-          ],
-          // coupons: "04",
-          flickpoints: "320",
-          icon: "infinity",
-        },
-      ],
+      campaignsData: activeCampaignsData?.data?.map((data: any) => ({
+        id: data?.id,
+        name: data?.displayName,
+        // Calculate duration from startDate and endDate in months/days
+        duration: (() => {
+          const start = dayjs();
+          const end = dayjs(data?.endDate);
+          if (!start.isValid() || !end.isValid()) return "";
+          const diffMonths = end.diff(start, "month");
+          const diffDays = end.diff(start, "day");
+          if (diffMonths > 0) {
+            const remainingDays = end
+              .subtract(diffMonths, "month")
+              .diff(start, "day");
+            if (remainingDays > 0) {
+              return `${diffMonths} month${
+                diffMonths > 1 ? "s" : ""
+              } ${remainingDays} day${remainingDays > 1 ? "s" : ""}`;
+            }
+            return `${diffMonths} month${diffMonths > 1 ? "s" : ""}`;
+          }
+          return `${diffDays} day${diffDays > 1 ? "s" : ""}`;
+        })(),
+        rank: data?.rank,
+        programsComplete: data?.criterias?.filter(
+          (criteria: any) => criteria?.isComplete
+        ).length,
+        programsTotal: data?.criterias?.length,
+        programItems: data?.criterias?.map((criteria: any) => ({
+          label: criteria?.name,
+          complete: criteria?.isComplete,
+        })),
+        flickpoints: data?.campaignFlickpoints,
+        infinitySlab: (() => {
+          const allSlabs =
+            data?.criterias?.flatMap((p: any) => p.slabs ?? []) ?? [];
+          const someSlabShowsInfinity =
+            allSlabs.length > 0 &&
+            allSlabs.some((s: any) =>
+              INFINITY_SLAB_TYPES.includes(s.slabCalculationType)
+            );
+          return someSlabShowsInfinity;
+        })(),
+      })),
     };
-  }, []);
+  }, [activeCampaignsData]);
 
   const handleViewCampaign = (campaignId: string) => {
     router.push(`/campaigns-details?id=${encodeURIComponent(campaignId)}`);
@@ -106,6 +112,12 @@ export const ActiveCampaignsCard = () => {
         </Link>
       </div>
 
+      {campaignsData?.length === 0 && (
+        <div className="px-4 py-8 text-center text-slate-500 font-medium">
+          No active campaigns found
+        </div>
+      )}
+
       <Carousel
         opts={{
           align: "start",
@@ -119,10 +131,14 @@ export const ActiveCampaignsCard = () => {
         className="w-full"
       >
         <CarouselContent className="-ml-2">
-          {activeCampaignsData.map((campaign) => (
+          {campaignsData?.map((campaign: any) => (
             <CarouselItem
               key={campaign.id}
-              className="basis-[85%] pl-2 sm:basis-[78%]"
+              className={
+                campaignsData?.length === 1
+                  ? "basis-full pl-2 sm:basis-full"
+                  : "basis-[85%] pl-2 sm:basis-[78%]"
+              }
             >
               <Card
                 className="overflow-hidden border border-slate-200 bg-white shadow-sm gap-0 p-0"
@@ -132,7 +148,9 @@ export const ActiveCampaignsCard = () => {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Icon
-                        name={campaign.icon as IconName}
+                        name={
+                          campaign.infinitySlab ? "infinity" : "trending-up"
+                        }
                         className="size-5 text-[#0D50D8]"
                       />
                       <h3 className="font-bold text-[#072A72]">
@@ -171,7 +189,7 @@ export const ActiveCampaignsCard = () => {
                         className="w-full overflow-hidden"
                       >
                         <CarouselContent className="-ml-2">
-                          {campaign.programItems.map((item) => (
+                          {campaign?.programItems?.map((item: any) => (
                             <CarouselItem
                               key={item.label}
                               className="pl-2 basis-auto!"
@@ -202,7 +220,7 @@ export const ActiveCampaignsCard = () => {
                       </Carousel>
                     </div>
                   </div>
-                  <div className="grid grid-cols-1 gap-2 text-sm">
+                  <div className="grid grid-cols-2 gap-2 text-sm">
                     {/* <span className="flex flex-col bg-[#F9FAFB] rounded-xl p-2 gap-1">
                       <span className="text-slate-500 font-light text-xs">
                         Coupons

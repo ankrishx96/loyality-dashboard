@@ -13,7 +13,7 @@ export const HomeFeature = () => {
       <RedeemCard />
       <ActiveCampaignsCard />
       <QuickWinsCard />
-      <LeaderboardCard />
+      {/* <LeaderboardCard /> */}
       <PointsHistory />
       {/* <Insights /> */}
     </div>

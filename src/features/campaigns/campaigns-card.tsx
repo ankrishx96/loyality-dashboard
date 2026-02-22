@@ -1,13 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import clsx from "clsx";
-import {
-  Award,
-  Check,
-  CircleCheckBig,
-  Clock,
-  ShieldAlert,
-  Trophy,
-} from "lucide-react";
+import { Award, Check, Clock, Infinity, TrendingUp } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import {
@@ -15,9 +8,9 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { CampaignSheet } from "./campaign-sheet";
-import { useRouter } from "next/navigation";
 
 export interface ProgramDetails {
   label: string;
@@ -37,6 +30,7 @@ interface CampaignsCardProps {
     programsComplete: number;
     programsTotal: number;
     programItems: ProgramDetails[];
+    infinitySlab: boolean;
   };
 }
 
@@ -71,10 +65,17 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
             <div className="flex items-center gap-2">
               <span
                 className={clsx(
-                  "flex size-11 shrink-0 items-center justify-center rounded-xl text-white bg-linear-to-b from-[#0BB35A] to-[#059669]"
+                  "flex size-11 shrink-0 items-center justify-center rounded-xl text-white",
+                  campaignData.infinitySlab
+                    ? "bg-linear-to-b from-[#0D50D8] to-[#072A72]"
+                    : "bg-linear-to-b from-[#0BB35A] to-[#059669]"
                 )}
               >
-                <Trophy className="size-5" strokeWidth={2} />
+                {campaignData.infinitySlab ? (
+                  <Infinity className="size-5.5" />
+                ) : (
+                  <TrendingUp className="size-5.5" />
+                )}
               </span>
               <div>
                 <h3 className="font-bold text-[#072A72]">
@@ -89,7 +90,7 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
               </div>
             </div>
 
-            <Badge
+            {/* <Badge
               className={clsx(
                 "gap-1 rounded-full px-2 py-1 border-0 font-semibold",
                 campaignData.isQualified
@@ -109,13 +110,13 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
               {campaignData.isQualified ? (
                 <CircleCheckBig className="size-4!" />
               ) : (
-                <ShieldAlert className="size-4!" />
+                <CircleAlert className="size-4!" />
               )}
 
               <span className="underline text-xs">
                 {campaignData.isQualified ? "Qualified" : "Not Qualified"}
               </span>
-            </Badge>
+            </Badge> */}
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Badge className="rounded-full border-0 bg-[#E9F5FF] text-[#0D50D8] font-semibold">
@@ -146,28 +147,26 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
                 <CarouselContent className="-ml-2">
                   {campaignData.programItems.map((item) => (
                     <CarouselItem key={item.label} className="pl-2 basis-auto!">
-                      <button type="button" className="w-full text-left">
-                        <Badge
-                          className={clsx(
-                            "gap-1.5 w-full justify-start border-0 px-2.5 py-1.5 text-xs rounded-full whitespace-nowrap cursor-pointer",
-                            item.complete
-                              ? "bg-[#F0FDF4] text-[#072A72] border-[#0BB35A30] border-[0.72px] font-semibold"
-                              : "bg-[#F9FAFB] text-[#6B7280] font-light border-[#E8E8ED] border-[0.72px]"
-                          )}
-                        >
-                          {item.complete ? (
-                            <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#0BB35A]">
-                              <Check
-                                className="size-3 text-white"
-                                strokeWidth={2}
-                              />
-                            </span>
-                          ) : (
-                            <span className="size-3.5 rounded-full border border-slate-400" />
-                          )}
-                          {item.label}
-                        </Badge>
-                      </button>
+                      <Badge
+                        className={clsx(
+                          "gap-1.5 w-full justify-start border-0 px-2.5 py-1.5 text-xs rounded-full whitespace-nowrap cursor-pointer",
+                          item.complete
+                            ? "bg-[#F0FDF4] text-[#072A72] border-[#0BB35A30] border-[0.72px] font-semibold"
+                            : "bg-[#F9FAFB] text-[#6B7280] font-light border-[#E8E8ED] border-[0.72px]"
+                        )}
+                      >
+                        {item.complete ? (
+                          <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#0BB35A]">
+                            <Check
+                              className="size-3 text-white"
+                              strokeWidth={2}
+                            />
+                          </span>
+                        ) : (
+                          <span className="size-3.5 rounded-full border border-slate-400" />
+                        )}
+                        {item.label}
+                      </Badge>
                     </CarouselItem>
                   ))}
                 </CarouselContent>

@@ -1,17 +1,27 @@
+import { fetchCampaignDetails } from "@/api/campaign";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useUser } from "@/store/features/user/useUser";
+import { getErrorFromApi } from "@/utils/helperFunctions";
+import { useQuery } from "@tanstack/react-query";
 import clsx from "clsx";
-import { useMemo, useState } from "react";
-import { CampaignCard } from "./campaign-card";
-import { DetailsOverview } from "./details-overview";
 import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
+import { toast } from "sonner";
+import { DetailsOverview } from "./details-overview";
+import { ProgramCard } from "./program-card";
 
 type CampaignsDetailsFeatureProps = {
   campaignId?: string;
 };
 
 export interface CampaignCardData {
+  achievementPercentage: number;
+  nextSlab: {
+    slabStartPercentage: number;
+  };
   name: string;
+  description: string;
   duration: string;
   unitsAchieved: number;
   flickpointsEarned: number;
@@ -31,44 +41,26 @@ export const CampaignsDetailsFeature = ({
     { value: "help", label: "Help", disabled: true },
   ] as const;
 
-  const { campaignCardsData } = useMemo(() => {
-    return {
-      campaignCardsData: [
-        {
-          name: "Campaign One",
-          duration: "1mo",
-          unitsAchieved: 150,
-          flickpointsEarned: 1500,
-          currentProgress: 10,
-          maxProgress: 100,
-        },
-        {
-          name: "Campaign Two",
-          duration: "1mo",
-          unitsAchieved: 250,
-          flickpointsEarned: 3500,
-          currentProgress: 20,
-          maxProgress: 100,
-        },
-        {
-          name: "Campaign Three",
-          duration: "1mo",
-          unitsAchieved: 350,
-          flickpointsEarned: 500,
-          currentProgress: 30,
-          maxProgress: 100,
-        },
-        {
-          name: "Campaign Four",
-          duration: "1mo",
-          unitsAchieved: 150,
-          flickpointsEarned: 1500,
-          currentProgress: 40,
-          maxProgress: 100,
-        },
-      ],
-    };
-  }, []);
+  const { user, selectedOutlet, selectedOutletId } = useUser();
+
+  const { data: campaignDetailsData, isLoading: isCampaignDetailsLoading } =
+    useQuery({
+      queryKey: ["campaign-details", selectedOutletId, campaignId],
+      queryFn: async () => {
+        try {
+          const res = await fetchCampaignDetails({
+            outletId: selectedOutletId!,
+            companyId: selectedOutlet?.companyId ?? user?.companyId,
+            ruleId: campaignId!,
+          });
+          return res?.data;
+        } catch (error: any) {
+          toast.error(getErrorFromApi(error));
+          return {};
+        }
+      },
+      enabled: selectedOutletId != null && campaignId != null,
+    });
 
   return (
     <div>
@@ -86,7 +78,7 @@ export const CampaignsDetailsFeature = ({
         </span>
       </div>
 
-      <DetailsOverview />
+      <DetailsOverview campaignDetailsData={campaignDetailsData?.data} />
 
       <Tabs
         value={activeTab}
@@ -112,8 +104,8 @@ export const CampaignsDetailsFeature = ({
       </Tabs>
 
       <div className="space-y-6 px-4 py-6">
-        {campaignCardsData.map((campaign) => (
-          <CampaignCard key={campaign.name} campaign={campaign} />
+        {campaignDetailsData?.data?.programs?.map((program: any) => (
+          <ProgramCard key={program.name} programData={program} />
         ))}
       </div>
     </div>

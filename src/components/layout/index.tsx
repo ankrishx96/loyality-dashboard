@@ -2,12 +2,6 @@
 
 import { BottomNav } from "@/components/layout/bottom-nav";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import {
   Select,
   SelectContent,
@@ -16,116 +10,109 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useUser } from "@/store/features/user/useUser";
-import { LogOut, Sparkles, Store, User } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { Sparkles, Store } from "lucide-react";
+import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
 const ROUTES_WITHOUT_HEADER = ["/campaigns-details", "/campaigns", "/history"];
 
+const PROGRAM_OPTIONS = [
+  { value: "flickpoints", label: "FlickPoints", sublabel: "By Fieldassist" },
+];
+
 export const Layout = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
+  const router = useRouter();
   const {
     user,
     userInitials,
-    logoutUser,
     outlets,
     selectedOutletId,
     selectedOutlet,
     setSelectedOutletId,
   } = useUser();
-  const [popoverOpen, setPopoverOpen] = useState(false);
 
   const hideHeader = useMemo(
     () => ROUTES_WITHOUT_HEADER.some((route) => pathname?.startsWith(route)),
     [pathname]
   );
 
-  const handleLogout = async () => await logoutUser();
+  const redirectToProfile = () => {
+    router.push("/profile");
+  };
 
   return (
     <div className="flex min-h-dvh w-full flex-col">
       {!hideHeader && (
         <header className="bg-background flex justify-between items-center px-6 py-3 border-b min-w-0">
           <div className="flex items-center gap-2">
-            <div className="bg-linear-to-b from-[#FEA90F] to-[#ED8302] p-1 rounded-xl flex items-center justify-center">
-              <div className="bg-white/20 rounded-xl p-2 flex items-center justify-center">
-                <Sparkles className="text-white size-4" />
+            {selectedOutlet?.companyLogo ?? user?.companyLogo ? (
+              <div className="relative size-8 rounded-lg overflow-hidden shrink-0">
+                <Image
+                  src={selectedOutlet?.companyLogo ?? user?.companyLogo ?? ""}
+                  alt={
+                    selectedOutlet?.companyName ??
+                    user?.companyName ??
+                    "Company logo"
+                  }
+                  fill
+                  className="object-contain"
+                  sizes="45px"
+                  unoptimized
+                />
               </div>
-            </div>
+            ) : (
+              <div className="bg-linear-to-b from-[#FEA90F] to-[#ED8302] p-1 rounded-xl flex items-center justify-center shrink-0 overflow-hidden">
+                <div className="bg-white/20 rounded-xl p-2 flex items-center justify-center">
+                  <Sparkles className="text-white size-4" />
+                </div>
+              </div>
+            )}
 
-            <div className="flex flex-col">
-              <span className="text-[#072A72] font-semibold">FlickPoints</span>
-              <span className="text-xs text-[#6B7280]">By Fieldassist</span>
-            </div>
+            <Select
+              value={selectedOutletId != null ? String(selectedOutletId) : ""}
+              onValueChange={(value) =>
+                setSelectedOutletId(value ? Number(value) : null)
+              }
+            >
+              <SelectTrigger className="w-auto min-w-[100px] border-none gap-2 px-0 pt-0.5 items-start bg-transparent shadow-none focus:ring-0 focus:ring-offset-0 hover:bg-slate-50">
+                <div className="flex flex-col items-start text-left">
+                  <span className="text-[#072A72] font-semibold text-sm leading-tight">
+                    {selectedOutlet?.companyName ??
+                      selectedOutlet?.shopName ??
+                      "Select company"}
+                  </span>
+                  <span className="text-xs text-[#6B7280] leading-tight">
+                    By Fieldassist
+                  </span>
+                </div>
+              </SelectTrigger>
+              <SelectContent>
+                {outlets.map((outlet) => (
+                  <SelectItem
+                    key={outlet.outletId}
+                    value={String(outlet.outletId)}
+                  >
+                    <span className="truncate block">
+                      {outlet.companyName ?? outlet.shopName}
+                    </span>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
 
           <div className="flex items-center gap-2 min-w-0">
-            {outlets.length > 0 && (
-              <Select
-                value={selectedOutletId != null ? String(selectedOutletId) : ""}
-                onValueChange={(value) =>
-                  setSelectedOutletId(value ? Number(value) : null)
-                }
-              >
-                <SelectTrigger
-                  className="w-[180px] max-w-[50vw] border-[#E1E6F0] text-[#072A72] font-medium"
-                  size="default"
-                >
-                  <Store className="size-4 shrink-0 text-[#6B7280]" />
-                  <SelectValue placeholder="Select outlet">
-                    {selectedOutlet?.shopName ?? "Select outlet"}
-                  </SelectValue>
-                </SelectTrigger>
-                <SelectContent>
-                  {outlets.map((outlet) => (
-                    <SelectItem
-                      key={outlet.outletId}
-                      value={String(outlet.outletId)}
-                    >
-                      {outlet.shopName}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            )}
             {user && (
-              <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
-                <PopoverTrigger asChild>
-                  <button className="focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-full">
-                    <Avatar className="size-9 cursor-pointer hover:ring-2 hover:ring-primary hover:ring-offset-2 transition-all ">
-                      <AvatarFallback className="bg-linear-to-b from-[#0D50D8] to-[#072A72] text-primary-foreground font-bold">
-                        {userInitials}
-                      </AvatarFallback>
-                    </Avatar>
-                  </button>
-                </PopoverTrigger>
-                <PopoverContent className="w-56 p-0" align="end">
-                  <div className="flex flex-col">
-                    <div className="px-4 py-3 border-b">
-                      <div className="flex items-center gap-2">
-                        <User className="h-4 w-4 text-muted-foreground" />
-                        <div className="flex flex-col">
-                          <p className="text-sm font-medium">{user.name}</p>
-                          <p className="text-xs text-muted-foreground">
-                            {user.email}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="p-2 space-y-2">
-                      <Button
-                        variant="ghost"
-                        onClick={handleLogout}
-                        className="w-full justify-start gap-2 text-red-600 hover:text-red-700 hover:bg-red-50"
-                      >
-                        <LogOut className="h-4 w-4" />
-                        Logout
-                      </Button>
-                    </div>
-                  </div>
-                </PopoverContent>
-              </Popover>
+              <Avatar
+                className="size-9 cursor-pointer hover:ring-2 hover:ring-primary hover:ring-offset-2 transition-all"
+                onClick={redirectToProfile}
+              >
+                <AvatarFallback className="bg-linear-to-b from-[#0D50D8] to-[#072A72] text-primary-foreground font-bold">
+                  {userInitials}
+                </AvatarFallback>
+              </Avatar>
             )}
           </div>
         </header>

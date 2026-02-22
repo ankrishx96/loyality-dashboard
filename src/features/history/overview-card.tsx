@@ -63,7 +63,7 @@ export const OverviewCard: React.FC<OverviewCardProps> = ({
 
           <div>
             <div className="text-white/80 font-light">
-              Total {cardType === "flickpoints" ? "FlickPoints" : "Coupons"}
+              Balance {cardType === "flickpoints" ? "FlickPoints" : "Coupons"}
             </div>
             <div className="text-white text-3xl font-bold leading-tight">
               {isLoading ? (

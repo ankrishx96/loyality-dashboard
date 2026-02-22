@@ -40,13 +40,19 @@ export function OTPBasedLogin({
     setIsLoading(true);
     try {
       const response = await loginWithPhone(phone);
+
+      const outlets = response.data.outlets ?? [];
+      const first = outlets[0];
       const userRes = {
-        name: response.data.outlets[0].shopOwnerName,
-        phoneNumber: response.data.phoneNumber,
-        email: response.data.outlets[0].email ?? "",
-        totalOutlets: response.data.totalOutlets,
-        outlets: response.data.outlets,
-        companyId: response.data.outlets?.[0]?.companyId,
+        name: first?.shopOwnerName ?? "",
+        phoneNumber: response.data.phoneNumber ?? "",
+        email: first?.email ?? "",
+        totalOutlets: response.data.totalOutlets ?? 0,
+        outlets,
+        companyId: first?.companyId ?? 0,
+        companyName: first?.companyName ?? "",
+        shopName: first?.shopName ?? "",
+        companyLogo: first?.companyLogo ?? "",
       };
 
       setAuth({ token: response.data.token, user: userRes });
@@ -143,7 +149,7 @@ export function OTPBasedLogin({
             <Button
               type="submit"
               size="lg"
-              className="w-full h-12 text-base font-semibold"
+              className="w-full h-12 text-base font-semibold bg-linear-to-b from-[#0D50D8] to-[#072A72] text-white"
               onClick={handleRequestOTP}
               disabled={isLoading}
             >
@@ -179,7 +185,7 @@ export function OTPBasedLogin({
             <Button
               type="submit"
               size="lg"
-              className="w-full h-12 text-base font-semibold"
+              className="w-full h-12 text-base font-semibold bg-linear-to-b from-[#0D50D8] to-[#072A72] text-white"
               onClick={handleVerifyOTP}
               disabled={isLoading || otp.length !== OTP_LENGTH}
             >

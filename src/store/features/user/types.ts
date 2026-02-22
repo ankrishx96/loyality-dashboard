@@ -2,16 +2,17 @@ export interface LoginOutlet {
   outletId: number;
   companyId: number;
   companyName: string | null;
+  companyLogo: string | null;
   phoneNumber: string;
   email: string | null;
   shopName: string;
-  shopOwnerName: string;
+  shopOwnerName: string | null;
   enrollmentDate: string | null;
-  enrollmentStatus: number;
+  enrollmentStatus: string | number;
   address: string;
   city: string;
   state: string;
-  pinCode: string;
+  pinCode: string | null;
 }
 
 export interface FaUser {
@@ -21,4 +22,7 @@ export interface FaUser {
   totalOutlets: number;
   outlets: LoginOutlet[] | null;
   companyId: number;
+  companyName: string;
+  shopName: string;
+  companyLogo: string;
 }

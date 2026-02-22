@@ -1,42 +1,70 @@
 import Icon from "@/components/common/Icon";
 import dayjs from "dayjs";
-import { Flame, Gift, Star } from "lucide-react";
-import type { IconName } from "lucide-react/dynamic";
+import { Flame, Star, Trophy } from "lucide-react";
 import { useMemo } from "react";
 import { useCountdown } from "./use-countdown";
 
-export const DetailsOverview = () => {
+export const INFINITY_SLAB_TYPES = [
+  "ValueSlabStepMultiplier",
+  "SlabMultiplier",
+  "InfiniteStep",
+];
+
+export const DetailsOverview = ({
+  campaignDetailsData,
+}: {
+  campaignDetailsData: any;
+}) => {
+  const infinitySlab = useMemo(() => {
+    const allSlabs =
+      campaignDetailsData?.programs?.flatMap((p: any) => p.allSlabs ?? []) ??
+      [];
+    const someSlabShowsInfinity =
+      allSlabs.length > 0 &&
+      allSlabs.some((s: any) =>
+        INFINITY_SLAB_TYPES.includes(s.slabCalculationType)
+      );
+    return someSlabShowsInfinity;
+  }, [campaignDetailsData]);
+
   const { campaignData } = useMemo(() => {
     return {
       campaignData: {
-        icon: "infinity",
-        name: "Campaign Two",
-        startDate: dayjs().startOf("day").toISOString(),
-        endDate: dayjs().add(2, "day").endOf("day").toISOString(),
-        flickpoints: 1840,
-        coupons: 2,
+        name: campaignDetailsData?.campaign?.displayName,
+        startDate: campaignDetailsData?.campaign?.startDate,
+        endDate: campaignDetailsData?.campaign?.endDate,
+        flickpoints: campaignDetailsData?.summary?.flickPointsEarned,
+        outletRank: campaignDetailsData?.summary?.outletRank,
+        totalParticipants: campaignDetailsData?.summary?.totalParticipants,
+        // coupons: 2,
         potentialData: {
-          flickpoints: 2500,
-          coupons: 10,
+          flickpoints: campaignDetailsData?.summary?.flickPointsPotential,
+          // coupons: 10,
         },
       },
     };
-  }, []);
+  }, [campaignDetailsData]);
 
-  const { display } = useCountdown(campaignData.endDate);
+  const { display } = useCountdown(campaignData?.endDate);
 
   return (
     <div className="bg-linear-to-b from-[#0D50D8] via-[#0B42B8] to-[#072A72] p-4 text-white">
-      <div className="flex items-start gap-3">
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-b from-[#FFFFFF] to-[#CDCDCD]">
-          <Icon
-            name={campaignData.icon as IconName}
-            className="size-6 text-[#072A72]"
-          />
-        </div>
-        <div>
-          <h2 className="text-lg font-bold">{campaignData.name}</h2>
-          <p className="text-xs text-white/80">
+      <div className="flex items-center gap-3">
+        {infinitySlab ? (
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-b from-[#FFFFFF] to-[#CDCDCD]">
+            <Icon name="infinity" className="size-6 text-[#072A72]" />
+          </div>
+        ) : (
+          <div className="bg-linear-to-b from-[#FEA90F] to-[#ED8302] p-1 rounded-xl flex items-center justify-center shrink-0 overflow-hidden">
+            <div className="bg-white/20 rounded-xl p-2 flex items-center justify-center">
+              <Trophy className="text-white size-5" />
+            </div>
+          </div>
+        )}
+
+        <div className="space-y-1">
+          <h2 className="text-xl font-bold">{campaignData.name}</h2>
+          <p className="text-sm font-light text-white/80">
             {dayjs(campaignData.startDate).format("MMM D")} -{" "}
             {dayjs(campaignData.endDate).format("MMM D, YYYY")}
           </p>
@@ -54,8 +82,12 @@ export const DetailsOverview = () => {
           </div>
           <div className="mt-2 flex items-baseline justify-between gap-2">
             <div className="space-y-2">
-              <p className="text-xl font-bold">#10</p>
-              <p className="text-[10px] text-white/60">of 250</p>
+              <p className="text-xl font-bold">
+                #{campaignData.outletRank ?? "--"}
+              </p>
+              <p className="text-[10px] text-white/60">
+                of {campaignData.totalParticipants}
+              </p>
             </div>
           </div>
         </div>

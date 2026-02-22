@@ -1,8 +1,11 @@
+import localStorageHelper from "@/utils/localStorageHelper";
 import { useCallback, useMemo } from "react";
 import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 import type { LoginOutlet } from "./types";
 import { setSelectedOutletId as setSelectedOutletIdAction } from "../outlet/outletSlice";
 import { logoutUser as logout, setUser } from "./userSlice";
+
+const SELECTED_OUTLET_KEY = "fa_selected_outlet_id";
 
 export const useUser = () => {
   const dispatch = useAppDispatch();
@@ -12,9 +15,16 @@ export const useUser = () => {
   );
 
   const setUserAction = useCallback(
-    (user: any) => {
-      dispatch(setUser(user));
-      dispatch(setSelectedOutletIdAction(user?.outlets?.[0]?.outletId ?? null));
+    (userData: any) => {
+      dispatch(setUser(userData));
+      const savedId = localStorageHelper.getItem(SELECTED_OUTLET_KEY);
+      const outlets = userData?.outlets ?? [];
+      const validId =
+        savedId != null &&
+        outlets.some((o: LoginOutlet) => o.outletId === Number(savedId))
+          ? Number(savedId)
+          : outlets[0]?.outletId ?? null;
+      dispatch(setSelectedOutletIdAction(validId));
     },
     [dispatch]
   );
@@ -29,6 +39,11 @@ export const useUser = () => {
   const setSelectedOutletId = useCallback(
     (outletId: number | null) => {
       dispatch(setSelectedOutletIdAction(outletId));
+      if (outletId != null) {
+        localStorageHelper.setItem(SELECTED_OUTLET_KEY, outletId);
+      } else {
+        localStorageHelper.removeItem(SELECTED_OUTLET_KEY);
+      }
     },
     [dispatch]
   );

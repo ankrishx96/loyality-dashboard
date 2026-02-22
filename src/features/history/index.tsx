@@ -25,7 +25,7 @@ export const HistoryFeature = () => {
 
   const router = useRouter();
 
-  const { user, selectedOutletId } = useUser();
+  const { user, selectedOutlet, selectedOutletId } = useUser();
 
   const { data: pointsHistoryData, isLoading: isPointsHistoryLoading } =
     useQuery({
@@ -34,7 +34,7 @@ export const HistoryFeature = () => {
         try {
           const res = await getPointsHistory({
             outletId: selectedOutletId!,
-            companyId: user?.companyId,
+            companyId: selectedOutlet?.companyId ?? user?.companyId,
           });
           return res?.data;
         } catch (error: any) {
@@ -45,9 +45,18 @@ export const HistoryFeature = () => {
       enabled: selectedOutletId != null,
     });
 
-  const filteredTransactions = useMemo(() => {
-    let transactions = pointsHistoryData?.data?.transactions ?? [];
+  const rawData = useMemo(() => {
+    const payload = pointsHistoryData?.data;
+    return {
+      transactions: payload?.transactions ?? [],
+      totalFlickPoints: payload?.totalFlickPoints,
+      totalEarned: payload?.totalEarned,
+      totalRedeemed: payload?.totalRedeemed,
+    };
+  }, [pointsHistoryData]);
 
+  const filteredTransactions = useMemo(() => {
+    let transactions = rawData?.transactions ?? [];
     if (filters.overview === "earned")
       transactions = transactions.filter(
         (item: { transactionType?: TransactionType }) =>
@@ -72,7 +81,7 @@ export const HistoryFeature = () => {
     }
 
     return transactions;
-  }, [pointsHistoryData?.data?.transactions, filters.overview, filters.tab]);
+  }, [rawData.transactions, filters.overview, filters.tab]);
 
   return (
     <div>
@@ -95,9 +104,9 @@ export const HistoryFeature = () => {
       <OverviewCard
         callback={setViewType}
         data={{
-          totalPoints: pointsHistoryData?.data?.totalFlickPoints,
-          earnedPoints: pointsHistoryData?.data?.totalEarned,
-          redeemedPoints: pointsHistoryData?.data?.totalRedeemed,
+          totalPoints: rawData.totalFlickPoints,
+          earnedPoints: rawData.totalEarned,
+          redeemedPoints: rawData.totalRedeemed,
         }}
         isLoading={isPointsHistoryLoading}
       />
