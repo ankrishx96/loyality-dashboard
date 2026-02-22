@@ -17,7 +17,7 @@ COPY . .
 RUN npm run build
 
 # Production image
-FROM node:20-alpine AS runner
+FROM node:20-alpine AS runne
 WORKDIR /app
 ENV NODE_ENV=production
 
