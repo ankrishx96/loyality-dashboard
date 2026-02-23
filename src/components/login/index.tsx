@@ -7,14 +7,15 @@ import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { loginWithPhone, sendOTPToRetailer } from "@/api/auth";
 import { TENANT_CONFIG } from "@/config";
-import { getAuthTokenCookie, setAuth } from "@/service/auth";
+import { clearAuth, getAuthTokenCookie, setAuth } from "@/service/auth";
 import { useUser } from "@/store/features/user/useUser";
+import { getErrorFromApi } from "@/utils/helperFunctions";
 import { Headset, Loader2Icon, Smartphone } from "lucide-react";
 import { toast } from "sonner";
-import { loginWithPhone } from "@/api/auth";
 
-const OTP_LENGTH = 6;
+const OTP_LENGTH = 4;
 const RESEND_COOLDOWN_SEC = 60;
 
 export function OTPBasedLogin({
@@ -28,6 +29,8 @@ export function OTPBasedLogin({
   const [isLoading, setIsLoading] = useState(false);
   const [resendCooldown, setResendCooldown] = useState(0);
   const otpInputRef = useRef<HTMLInputElement>(null);
+  const [otpResponse, setOtpResponse] = useState<any>(null);
+
   const { setUserAction } = useUser();
 
   const handleRequestOTP = async (e: React.FormEvent) => {
@@ -57,11 +60,19 @@ export function OTPBasedLogin({
 
       setAuth({ token: response.data.token, user: userRes });
       setUserAction(userRes);
+
+      let otp = await sendOTPToRetailer({
+        companyId: first?.companyId ?? 0,
+        locationOwnerName: first?.shopOwnerName ?? "",
+        locationOwnerNo: response.data.phoneNumber ?? "",
+        locationName: first?.shopName ?? "",
+      });
+      setOtpResponse(otp.data);
       toast.success("OTP sent to your phone");
       setTimeout(() => otpInputRef.current?.focus(), 100);
       setStep("otp");
     } catch (error) {
-      toast.error("Failed to send OTP");
+      toast.error(getErrorFromApi(error));
     } finally {
       setIsLoading(false);
       setResendCooldown(RESEND_COOLDOWN_SEC);
@@ -75,13 +86,13 @@ export function OTPBasedLogin({
       return;
     }
     setIsLoading(true);
-    const faToken = getAuthTokenCookie();
-    if (faToken) {
+    if (otpResponse == otp) {
       toast.success("Logged in successfully");
       router.push("/");
     } else {
-      toast.error("Session expired. Please request a new OTP.");
+      toast.error("Invalid OTP");
     }
+
     setIsLoading(false);
   };
 
@@ -95,7 +106,7 @@ export function OTPBasedLogin({
     if (step !== "otp" || resendCooldown <= 0) return;
     const t = setInterval(
       () => setResendCooldown((c) => Math.max(0, c - 1)),
-      1000
+      1000,
     );
     return () => clearInterval(t);
   }, [step, resendCooldown]);
@@ -104,7 +115,7 @@ export function OTPBasedLogin({
     <form
       className={cn(
         "border border-border/50 rounded-2xl shadow-md flex flex-col gap-8",
-        className
+        className,
       )}
       {...props}
     >
@@ -173,7 +184,7 @@ export function OTPBasedLogin({
                 type="text"
                 inputMode="numeric"
                 maxLength={OTP_LENGTH}
-                placeholder="000000"
+                placeholder="0000"
                 value={otp}
                 onChange={(e) =>
                   setOtp(e.target.value.replace(/\D/g, "").slice(0, OTP_LENGTH))
@@ -201,7 +212,10 @@ export function OTPBasedLogin({
             <div className="flex items-center justify-between text-sm">
               <button
                 type="button"
-                onClick={() => setStep("phone")}
+                onClick={() => {
+                  clearAuth();
+                  setStep("phone");
+                }}
                 className="text-muted-foreground hover:text-foreground"
               >
                 Change number
@@ -211,7 +225,7 @@ export function OTPBasedLogin({
                 onClick={handleResendOTP}
                 disabled={resendCooldown > 0}
                 className={cn(
-                  "font-medium text-primary hover:underline disabled:opacity-50 disabled:pointer-events-none"
+                  "font-medium text-primary hover:underline disabled:opacity-50 disabled:pointer-events-none",
                 )}
               >
                 {resendCooldown > 0
