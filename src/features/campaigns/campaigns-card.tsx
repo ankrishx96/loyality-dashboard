@@ -40,7 +40,7 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
   const router = useRouter();
   const [programSheetOpen, setProgramSheetOpen] = useState(false);
   const [selectedProgram, setSelectedProgram] = useState<ProgramDetails | null>(
-    null
+    null,
   );
 
   const openSheet = (data: ProgramDetails) => {
@@ -68,7 +68,7 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
                   "flex size-11 shrink-0 items-center justify-center rounded-xl text-white",
                   campaignData.infinitySlab
                     ? "bg-linear-to-b from-[#0D50D8] to-[#072A72]"
-                    : "bg-linear-to-b from-[#0BB35A] to-[#059669]"
+                    : "bg-linear-to-b from-[#0BB35A] to-[#059669]",
                 )}
               >
                 {campaignData.infinitySlab ? (
@@ -152,7 +152,7 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
                           "gap-1.5 w-full justify-start border-0 px-2.5 py-1.5 text-xs rounded-full whitespace-nowrap cursor-pointer",
                           item.complete
                             ? "bg-[#F0FDF4] text-[#072A72] border-[#0BB35A30] border-[0.72px] font-semibold"
-                            : "bg-[#F9FAFB] text-[#6B7280] font-light border-[#E8E8ED] border-[0.72px]"
+                            : "bg-[#F9FAFB] text-[#6B7280] font-light border-[#E8E8ED] border-[0.72px]",
                         )}
                       >
                         {item.complete ? (
@@ -163,7 +163,7 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
                             />
                           </span>
                         ) : (
-                          <span className="size-3.5 rounded-full border border-slate-400" />
+                          <span className="size-3.5 rounded-full bg-[#E8E8ED] border border-[#E8E8ED]" />
                         )}
                         {item.label}
                       </Badge>

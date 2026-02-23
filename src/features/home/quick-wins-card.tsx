@@ -6,11 +6,13 @@ import { useUser } from "@/store/features/user/useUser";
 import { getErrorFromApi } from "@/utils/helperFunctions";
 import { useQuery } from "@tanstack/react-query";
 import { Trophy } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import { toast } from "sonner";
 
 export const QuickWinsCard = () => {
   const { user, selectedOutlet, selectedOutletId } = useUser();
+  const router = useRouter();
   const { data: activeCampaignsData, isLoading: isActiveCampaignsLoading } =
     useQuery({
       queryKey: ["campaigns", selectedOutletId],
@@ -36,6 +38,7 @@ export const QuickWinsCard = () => {
 
   const quickWinsItems = useMemo(() => {
     const programEntries: Array<{
+      campaignId: string;
       campaignName: string;
       programName: string;
       goal: string;
@@ -46,6 +49,7 @@ export const QuickWinsCard = () => {
     }> = [];
 
     for (const campaign of campaigns) {
+      const campaignId = campaign.id ?? "";
       const campaignName = campaign.displayName ?? "";
       const criterias = campaign?.criterias ?? [];
 
@@ -60,13 +64,13 @@ export const QuickWinsCard = () => {
           .sort(
             (
               a: { slabStartPercentage: number },
-              b: { slabStartPercentage: number }
-            ) => a.slabStartPercentage - b.slabStartPercentage
+              b: { slabStartPercentage: number },
+            ) => a.slabStartPercentage - b.slabStartPercentage,
           );
 
         const nextSlab = slabs.find(
           (s: { slabStartPercentage: number }) =>
-            s.slabStartPercentage > achievement
+            s.slabStartPercentage > achievement,
         );
         if (!nextSlab) continue;
 
@@ -75,6 +79,7 @@ export const QuickWinsCard = () => {
         const programName = criteria.name ?? criteria.displayShortName ?? "";
 
         programEntries.push({
+          campaignId,
           campaignName,
           programName,
           goal: `Reach ${nextSlab.slabStartPercentage} to earn ${nextSlab.rewardQuantity} pts`,
@@ -90,6 +95,10 @@ export const QuickWinsCard = () => {
     return programEntries.slice(0, 2).map(({ gap: _g, ...rest }) => rest);
   }, [campaigns]);
 
+  const handleViewCampaign = (campaignId: string) => {
+    router.push(`/campaigns-details?id=${encodeURIComponent(campaignId)}`);
+  };
+
   return (
     <section className="space-y-2">
       <h2 className="text-lg font-semibold text-[#072A72] px-4">Quick Wins</h2>
@@ -102,6 +111,10 @@ export const QuickWinsCard = () => {
               key={`${item.campaignName}-${item.programName}`}
               className="rounded-2xl border-0 gap-3 p-4"
               style={{ boxShadow: "0px 2px 8px 0px rgba(7, 42, 114, 0.08)" }}
+              onClick={() =>
+                item.campaignId && handleViewCampaign(item.campaignId)
+              }
+              role="button"
             >
               <CardContent className="space-y-3 p-0">
                 <div className="flex flex-wrap items-center gap-2">

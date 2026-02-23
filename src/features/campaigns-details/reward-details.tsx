@@ -1,7 +1,6 @@
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent } from "@/components/ui/sheet";
-import { CircleCheck, Info, X } from "lucide-react";
+import { Drawer, DrawerContent } from "@/components/ui/drawer";
+import { CircleCheck, Info } from "lucide-react";
 
 type Slab = {
   slabId: number;
@@ -64,7 +63,7 @@ function slabToUi(
   slab: Slab,
   role: SlabRole,
   currentSlab: Slab | null,
-  achievement: number
+  achievement: number,
 ): SlabUi {
   const isCurrent = role === "current";
   const achieved =
@@ -103,7 +102,7 @@ function mapSlabsToUi(
   slabs: Slab[],
   role: SlabRole,
   currentSlab: Slab | null,
-  achievement: number
+  achievement: number,
 ): SlabUi[] {
   return slabs.map((s) => slabToUi(s, role, currentSlab, achievement));
 }
@@ -148,7 +147,7 @@ function SlabCard({ slab }: { slab: SlabUi }) {
                     <strong key={i}>{part.slice(2, -2)}</strong>
                   ) : (
                     part
-                  )
+                  ),
                 )}
             </span>
           </div>
@@ -198,49 +197,37 @@ export function RewardDetails({
   ];
 
   return (
-    <Sheet open={open} onOpenChange={toggle}>
-      <SheetContent
-        side="bottom"
-        className="rounded-t-2xl border-0 px-6 pb-8 pt-2 max-h-[88vh] flex flex-col overflow-y-auto [&>button]:hidden"
-      >
-        <div className="mx-auto my-2 h-2 w-20 shrink-0 rounded-full bg-[#ECEFF4]" />
+    <Drawer open={open} onOpenChange={toggle}>
+      <DrawerContent>
+        <div className="no-scrollbar overflow-y-auto px-6 pb-6 space-y-4 mt-6">
+          <div className="grid grid-cols-2 gap-3">
+            {summaryCards.map((card, i) => (
+              <div key={i} className={`rounded-xl ${card.bg} p-3`}>
+                <p className="text-xs font-medium text-[#6B7280]">
+                  {card.label}
+                </p>
+                <p className={`text-lg font-bold ${card.valueColor}`}>
+                  {card.value}
+                </p>
+              </div>
+            ))}
+          </div>
 
-        <div className="absolute top-2 right-4">
-          <Button
-            variant="ghost"
-            onClick={toggle}
-            className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-700"
-            aria-label="Close"
-          >
-            <X className="size-4" />
-          </Button>
-        </div>
+          <div className="flex items-start gap-2 rounded-xl bg-[#FFEFD3] p-3">
+            <Info className="size-4 shrink-0 mt-0.5" />
+            <p className="text-sm text-[#333333]">
+              <span className="font-bold">Important:</span> Only the highest
+              slab achieved will be rewarded at the end of the campaign.
+            </p>
+          </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          {summaryCards.map((card, i) => (
-            <div key={i} className={`rounded-xl ${card.bg} p-3`}>
-              <p className="text-xs font-medium text-[#6B7280]">{card.label}</p>
-              <p className={`text-lg font-bold ${card.valueColor}`}>
-                {card.value}
-              </p>
-            </div>
-          ))}
+          <div className="space-y-3">
+            {slabs.map((slab, i) => (
+              <SlabCard key={`${slab.title}-${i}`} slab={slab} />
+            ))}
+          </div>
         </div>
-
-        <div className="flex items-start gap-2 rounded-xl bg-[#FFEFD3] px-3 py-2.5">
-          <Info className="size-4 shrink-0 mt-0.5" />
-          <p className="text-sm text-[#333333]">
-            <span className="font-bold">Important:</span> Only the highest slab
-            achieved will be rewarded at the end of the campaign.
-          </p>
-        </div>
-
-        <div className="space-y-3">
-          {slabs.map((slab, i) => (
-            <SlabCard key={`${slab.title}-${i}`} slab={slab} />
-          ))}
-        </div>
-      </SheetContent>
-    </Sheet>
+      </DrawerContent>
+    </Drawer>
   );
 }

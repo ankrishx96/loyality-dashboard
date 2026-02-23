@@ -1,27 +1,24 @@
 "use client";
 
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { useUser } from "@/store/features/user/useUser";
+import dayjs from "dayjs";
 import {
+  Calendar,
   Camera,
   ChevronRight,
+  LogOut,
   Mail,
   MapPin,
-  LogOut,
   Phone,
-  Award,
-  Package,
   Star,
   Store,
 } from "lucide-react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { useUser } from "@/store/features/user/useUser";
 import { useMemo } from "react";
 
 export const ProfileFeature = () => {
-  const router = useRouter();
-
   const { user, selectedOutlet, displayName, logoutUser } = useUser();
 
   const outlet = selectedOutlet ?? user?.outlets?.[0];
@@ -59,10 +56,19 @@ export const ProfileFeature = () => {
             iconColor: "text-[#8B5CF6]",
             iconBg: "bg-[#F5F3FF]",
           },
+          {
+            label: "Enrollment Date",
+            value: outlet?.enrollmentDate
+              ? dayjs(outlet?.enrollmentDate).format("DD MMM YYYY")
+              : "--",
+            icon: Calendar,
+            iconColor: "text-[#20B1FF]",
+            iconBg: "bg-[#EDFFFE]",
+          },
         ],
       },
     }),
-    [user, outlet, displayName]
+    [user, outlet, displayName],
   );
 
   const handleLogout = async () => await logoutUser();

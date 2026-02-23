@@ -71,7 +71,7 @@ export const ActiveCampaignsCard = () => {
         })(),
         rank: data?.rank,
         programsComplete: data?.criterias?.filter(
-          (criteria: any) => criteria?.isComplete
+          (criteria: any) => criteria?.isComplete,
         ).length,
         programsTotal: data?.criterias?.length,
         programItems: data?.criterias?.map((criteria: any) => ({
@@ -85,7 +85,7 @@ export const ActiveCampaignsCard = () => {
           const someSlabShowsInfinity =
             allSlabs.length > 0 &&
             allSlabs.some((s: any) =>
-              INFINITY_SLAB_TYPES.includes(s.slabCalculationType)
+              INFINITY_SLAB_TYPES.includes(s.slabCalculationType),
             );
           return someSlabShowsInfinity;
         })(),
@@ -199,7 +199,7 @@ export const ActiveCampaignsCard = () => {
                                   "gap-1.5 w-full justify-start border-0 px-2.5 py-1.5 text-xs rounded-full whitespace-nowrap",
                                   item.complete
                                     ? "bg-[#F0FDF4] text-[#072A72] border-[#0BB35A30] border-[0.72px] font-semibold"
-                                    : "bg-[#F9FAFB] text-[#6B7280] font-light border-[#E8E8ED] border-[0.72px]"
+                                    : "bg-[#F9FAFB] text-[#6B7280] font-light border-[#E8E8ED] border-[0.72px]",
                                 )}
                               >
                                 {item.complete ? (
@@ -210,7 +210,7 @@ export const ActiveCampaignsCard = () => {
                                     />
                                   </span>
                                 ) : (
-                                  <span className="size-3.5 rounded-full border border-slate-400" />
+                                  <span className="size-3.5 rounded-full bg-[#E8E8ED] border border-[#E8E8ED]" />
                                 )}
                                 {item.label}
                               </Badge>
