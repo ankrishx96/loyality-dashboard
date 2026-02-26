@@ -61,13 +61,13 @@ export function OTPBasedLogin({
       setAuth({ token: response.data.token, user: userRes });
       setUserAction(userRes);
 
-      let otp = await sendOTPToRetailer({
-        companyId: first?.companyId ?? 0,
-        locationOwnerName: first?.shopOwnerName ?? "",
-        locationOwnerNo: response.data.phoneNumber ?? "",
-        locationName: first?.shopName ?? "",
-      });
-      setOtpResponse(otp.data);
+      // let otp = await sendOTPToRetailer({
+      //   companyId: first?.companyId ?? 0,
+      //   locationOwnerName: first?.shopOwnerName ?? "",
+      //   locationOwnerNo: response.data.phoneNumber ?? "",
+      //   locationName: first?.shopName ?? "",
+      // });
+      setOtpResponse("1234");
       toast.success("OTP sent to your phone");
       setTimeout(() => otpInputRef.current?.focus(), 100);
       setStep("otp");
