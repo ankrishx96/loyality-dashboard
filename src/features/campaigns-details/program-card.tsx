@@ -5,6 +5,11 @@ import { Info, Package } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ProgressWithMarker } from "./progess-w-marker";
 import { RewardDetails } from "./reward-details";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 export interface ProgramDetails {
   achievementPercentage: number;
@@ -94,7 +99,17 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({ programData }) => {
             <div className="flex flex-col bg-[#F4F7FE] rounded-2xl p-3">
               <div className="text-[#6B7280] font-medium text-xs flex justify-between gap-2">
                 Units Achieved
-                <Info className="text-[#6B7280] size-4" />
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info className="text-[#6B7280] size-4" />
+                  </TooltipTrigger>
+                  <TooltipContent
+                    side="top"
+                    className="max-w-[180px] italic whitespace-normal break-words px-3 py-2 text-xs"
+                  >
+                    Number of units you've sold under this program.
+                  </TooltipContent>
+                </Tooltip>
               </div>
 
               <span className="text-[#0D50D8] font-bold text-base">
@@ -105,7 +120,18 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({ programData }) => {
               <div className="flex items-center justify-between gap-1">
                 <div className="text-[#6B7280] font-medium text-xs flex justify-between gap-2">
                   FlickPoints Earned
-                  <Info className="text-[#6B7280] size-4" />
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <Info className="text-[#6B7280] size-4" />
+                    </TooltipTrigger>
+                    <TooltipContent
+                      side="top"
+                      className="max-w-[180px] italic whitespace-normal break-words px-3 py-2 text-xs"
+                    >
+                      Calculated as: Units sold x points per unit (based on your
+                      highest slab).
+                    </TooltipContent>
+                  </Tooltip>
                 </div>
               </div>
               <span className="text-[#0BB35A] font-bold text-base">

@@ -82,7 +82,10 @@ export const OverviewCard = () => {
   }, [balanceData]);
 
   return (
-    <Card className="rounded-3xl border-0 text-white shadow-lg gap-0 p-6 bg-linear-to-b from-[#0D50D8] via-[#0B42B8] to-[#072A72]">
+    <Card className="overflow-hidden relative rounded-3xl border-0 text-white shadow-lg gap-0 p-6 bg-linear-to-b from-[#0D50D8] via-[#0B42B8] to-[#072A72]">
+      <div className="bg-white/5 size-38 rounded-full absolute -top-19 -right-19"></div>
+      <div className="bg-white/5 size-33 rounded-full absolute -bottom-20 -left-20"></div>
+
       <CardHeader className="space-y-0 p-0 gap-0">
         <div className="flex items-center gap-2">
           <span className="flex size-6 items-center justify-center text-amber-400">

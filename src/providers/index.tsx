@@ -6,6 +6,7 @@ import QueryProvider from "./QueryProvider";
 import ReduxProvider from "./ReduxProvider";
 import UserProvider from "./UserProvider";
 import { ThemeProvider } from "./ThemeProvider";
+import { TooltipProvider } from "@/components/ui/tooltip";
 interface ProvidersProps {
   children: ReactNode;
 }
@@ -18,13 +19,15 @@ export const Providers = ({ children }: ProvidersProps) => {
       enableSystem
       disableTransitionOnChange
     >
-      <QueryProvider>
-        <NetworkStatusProvider>
-          <ReduxProvider>
-            <UserProvider>{children}</UserProvider>
-          </ReduxProvider>
-        </NetworkStatusProvider>
-      </QueryProvider>
+      <TooltipProvider>
+        <QueryProvider>
+          <NetworkStatusProvider>
+            <ReduxProvider>
+              <UserProvider>{children}</UserProvider>
+            </ReduxProvider>
+          </NetworkStatusProvider>
+        </QueryProvider>
+      </TooltipProvider>
     </ThemeProvider>
   );
 };
