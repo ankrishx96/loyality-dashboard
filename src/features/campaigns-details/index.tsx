@@ -73,7 +73,7 @@ export const CampaignsDetailsFeature = ({
         <span className="flex items-center">
           <ChevronLeft className="size-6 text-[#072A72]" />
         </span>
-        <span className="text-[#072A72] text-2xl font-bold leading-[1.2]">
+        <span className="text-[#072A72] text-[20px] font-semibold leading-[1.2]">
           Campaigns Details
         </span>
       </div>
@@ -93,7 +93,7 @@ export const CampaignsDetailsFeature = ({
               className={clsx(
                 "flex-1 rounded-xl px-4 py-2 text-sm font-medium transition-colors",
                 "data-[state=active]:bg-white data-[state=active]:text-[#0D50D8] data-[state=active]:shadow-none data-[state=active]:font-semibold",
-                "data-[state=inactive]:text-[#6B7280] data-[state=inactive]:hover:text-slate-700"
+                "data-[state=inactive]:text-[#6B7280] data-[state=inactive]:hover:text-slate-700 font-normal",
               )}
               disabled={tab?.disabled ?? false}
             >
@@ -103,7 +103,7 @@ export const CampaignsDetailsFeature = ({
         </TabsList>
       </Tabs>
 
-      <div className="space-y-6 px-4 py-6">
+      <div className="space-y-6 p-4">
         {campaignDetailsData?.data?.programs?.map((program: any) => (
           <ProgramCard key={program.name} programData={program} />
         ))}

@@ -31,7 +31,7 @@ export const Filters: React.FC<FiltersProps> = ({ filters, setFilters }) => {
             key={opt.value}
             onClick={() => setFilters({ ...filters, overview: opt.value })}
             className={clsx(
-              "flex-1 font-semibold rounded-full px-5 py-2 text-sm ",
+              "flex-1 font-semibold rounded-full px-5 py-2 text-sm",
               filters.overview === opt.value
                 ? "bg-[#0D50D8] text-white hover:bg-[#0D50D8]"
                 : "bg-[#F3F4F6] text-[#6B7280] hover:bg-[#F3F4F6]",
@@ -53,7 +53,7 @@ export const Filters: React.FC<FiltersProps> = ({ filters, setFilters }) => {
               onClick={() => setFilters({ ...filters, tab: opt.value })}
               variant="ghost"
               className={clsx(
-                "rounded-full px-3 h-7 text-[0.8rem] font-semibold",
+                "rounded-full px-3 h-7 text-xs font-semibold",
                 filters.tab === opt.value
                   ? "bg-white text-[#0D50D8] border border-[#E1E6F0] shadow-sm"
                   : "text-[#6B7280] bg-transparent hover:bg-[#F6F7FA]",

@@ -101,7 +101,9 @@ export const QuickWinsCard = () => {
 
   return (
     <section className="space-y-2">
-      <h2 className="text-lg font-semibold text-[#072A72] px-4">Quick Wins</h2>
+      <h2 className="text-base font-semibold text-[#072A72] px-4">
+        Quick Wins
+      </h2>
       <div className="space-y-4">
         {quickWinsItems.map((item) => {
           const progressPercent =
@@ -118,21 +120,23 @@ export const QuickWinsCard = () => {
             >
               <CardContent className="space-y-3 p-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge className="px-2 py-1 font-semibold rounded-full border-[#0D50D8]/20 bg-[#F0F9FF] text-[#0D50D8]">
+                  <Badge className="text-[10px] px-2 py-1 font-semibold rounded-full border-[#0D50D8]/20 bg-[#F0F9FF] text-[#0D50D8]">
                     <Trophy className="mr-1 size-3.5" />
                     {item.campaignName}
                   </Badge>
-                  <Badge className="px-2 py-1 font-semibold rounded-full border-[#ED8301]/31 bg-[#FFFAF3] text-[#ED8301]">
+                  <Badge className="text-[10px] px-2 py-1 font-semibold rounded-full border-[#ED8301]/31 bg-[#FFFAF3] text-[#ED8301]">
                     {item.programName}
                   </Badge>
                 </div>
                 <div className="space-y-1">
-                  <p className="font-semibold text-[#072A72]">{item.goal}</p>
+                  <p className="font-semibold text-sm text-[#072A72]">
+                    {item.goal}
+                  </p>
                   <Progress
                     value={progressPercent}
                     className="h-2 bg-[#E5E7EB] [&>div]:bg-linear-to-b [&>div]:from-[#0D50D8] [&>div]:to-[#072A72] [&>div]:rounded-full"
                   />
-                  <div className="flex items-center justify-between text-sm">
+                  <div className="flex items-center justify-between text-xs">
                     <span className="text-slate-600">
                       {item.current} / {item.total}
                     </span>

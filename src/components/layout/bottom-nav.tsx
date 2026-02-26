@@ -22,7 +22,7 @@ const bottomNavItems = [
 export function BottomNav() {
   const pathname = usePathname();
   const activeId = bottomNavItems.find(
-    (item) => item.href !== "#" && pathname === item.href
+    (item) => item.href !== "#" && pathname === item.href,
   )?.id;
 
   return (
@@ -39,7 +39,7 @@ export function BottomNav() {
             isActive
               ? "bg-[#EFF6FF] text-[#0D50D8]"
               : "text-[#6B7280] hover:bg-slate-100",
-            item.disabled && "pointer-events-none opacity-50"
+            item.disabled && "pointer-events-none opacity-50",
           );
 
           if (item.disabled) {
@@ -51,7 +51,7 @@ export function BottomNav() {
                 aria-label={`${item.label} (coming soon)`}
               >
                 <Icon className="size-5" strokeWidth={2} aria-hidden />
-                <span className="text-xs font-semibold">{item.label}</span>
+                <span className="text-[9px] font-semibold">{item.label}</span>
               </span>
             );
           }
@@ -59,7 +59,7 @@ export function BottomNav() {
           return (
             <Link key={item.id} href={item.href} className={className}>
               <Icon className="size-5" strokeWidth={2} aria-hidden />
-              <span className="text-xs font-semibold">{item.label}</span>
+              <span className="text-[9px] font-semibold">{item.label}</span>
             </Link>
           );
         })}

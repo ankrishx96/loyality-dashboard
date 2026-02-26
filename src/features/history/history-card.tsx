@@ -57,7 +57,7 @@ export const HistoryCard: React.FC<HistoryCardProps> = ({
           <div
             className={clsx(
               "relative flex size-12 items-center justify-center rounded-2xl mr-3",
-              iconConfig[transactionType === "Earned" ? "credit" : "debit"]
+              iconConfig[transactionType === "Earned" ? "credit" : "debit"],
             )}
           >
             <Icon name={icon as IconName} className="size-6" />
@@ -107,7 +107,7 @@ export const HistoryCard: React.FC<HistoryCardProps> = ({
 
   return (
     <div
-      className="flex flex-col bg-white rounded-2xl p-4 pb-7 w-full border-[#E8E8ED] border"
+      className="flex flex-col bg-white rounded-2xl p-4 w-full border-[#E8E8ED] border"
       style={{
         boxShadow: "0px 1px 2px -1px #0000001A, 0px 1px 3px 0px #0000001A",
       }}
@@ -116,7 +116,7 @@ export const HistoryCard: React.FC<HistoryCardProps> = ({
         <div
           className={clsx(
             "flex size-12 items-center justify-center rounded-2xl mr-3",
-            iconConfig[transactionType === "Earned" ? "credit" : "debit"]
+            iconConfig[transactionType === "Earned" ? "credit" : "debit"],
           )}
         >
           <Icon name={icon as IconName} className="size-6" />
@@ -125,19 +125,18 @@ export const HistoryCard: React.FC<HistoryCardProps> = ({
         <div className="flex flex-col flex-1">
           <div className="flex justify-between">
             <div className="flex-1 space-y-1">
-              <div className="font-bold text-lg text-[#183484] leading-tight">
+              <div className="font-bold text-base text-[#183484] leading-tight">
                 {title}
               </div>
-              <div className="text-[#6B7280] text-sm">{description}</div>
+              <div className="text-[#6B7280] text-xs">{description}</div>
             </div>
             <div className="flex flex-col items-end ml-2 gap-1 min-w-[80px]">
               <span
-                className={clsx(
-                  "font-bold text-lg leading-none",
+                className={`text-sm font-bold ${
                   transactionType === "Earned"
                     ? "text-[#0BB35A]"
                     : "text-[#EF4444]"
-                )}
+                }`}
               >
                 {transactionType === "Earned" ? "+" : "-"}
                 {points}
@@ -152,7 +151,7 @@ export const HistoryCard: React.FC<HistoryCardProps> = ({
               strokeWidth={2}
               aria-hidden
             />
-            <span className="text-[#8E97A8] text-xs leading-none self-center">
+            <span className="text-[#8E97A8] text-[10px] leading-none self-center">
               {dayjs(transactionDate).format("MMM D")}
             </span>
           </div>

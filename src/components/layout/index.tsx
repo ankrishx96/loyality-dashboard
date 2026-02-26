@@ -41,10 +41,10 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="flex min-h-dvh w-full flex-col">
       {!hideHeader && (
-        <header className="bg-background flex justify-between items-center px-6 py-3 border-b min-w-0">
+        <header className="bg-background flex justify-between items-center px-4 py-2.5 border-b min-w-0">
           <div className="flex items-center gap-2">
             {(selectedOutlet?.companyLogo ?? user?.companyLogo) ? (
-              <div className="relative size-9 rounded-lg overflow-hidden shrink-0">
+              <div className="relative size-[36px] rounded-lg overflow-hidden shrink-0">
                 <Image
                   src={selectedOutlet?.companyLogo ?? user?.companyLogo ?? ""}
                   alt={
@@ -54,7 +54,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                   }
                   fill
                   className="object-contain"
-                  sizes="45px"
+                  sizes="36px"
                   unoptimized
                 />
               </div>
@@ -74,12 +74,12 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
             >
               <SelectTrigger className="w-auto min-w-[100px] border-none gap-2 px-0 pt-0.5 items-start bg-transparent shadow-none focus:ring-0 focus:ring-offset-0 hover:bg-slate-50">
                 <div className="flex flex-col items-start text-left gap-0.5">
-                  <span className="text-[#072A72] font-semibold text-[0.9rem] leading-tight">
+                  <span className="text-[#072A72] font-semibold text-base leading-tight">
                     {selectedOutlet?.companyName ??
                       selectedOutlet?.shopName ??
                       "Select company"}
                   </span>
-                  <span className="text-xs text-[#6B7280] leading-tight">
+                  <span className="text-[9px] text-[#6B7280] leading-tight">
                     by FieldAssist
                   </span>
                 </div>
@@ -105,7 +105,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                 className="size-9 cursor-pointer hover:ring-2 hover:ring-primary hover:ring-offset-2 transition-all"
                 onClick={redirectToProfile}
               >
-                <AvatarFallback className="bg-linear-to-b from-[#0D50D8] to-[#072A72] text-primary-foreground font-bold">
+                <AvatarFallback className="bg-linear-to-b from-[#0D50D8] to-[#072A72] text-primary-foreground text-sm font-bold">
                   {userInitials ? (
                     userInitials
                   ) : (

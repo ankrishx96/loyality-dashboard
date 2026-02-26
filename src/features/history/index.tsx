@@ -15,7 +15,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export const HistoryFeature = () => {
   const [viewType, setViewType] = useState<"flickpoints" | "coupons">(
-    "flickpoints"
+    "flickpoints",
   );
 
   const [filters, setFilters] = useState<any>({
@@ -60,12 +60,12 @@ export const HistoryFeature = () => {
     if (filters.overview === "earned")
       transactions = transactions.filter(
         (item: { transactionType?: TransactionType }) =>
-          item?.transactionType === "Earned"
+          item?.transactionType === "Earned",
       );
     else if (filters.overview === "redeemed")
       transactions = transactions.filter(
         (item: { transactionType?: TransactionType }) =>
-          item?.transactionType === "Redeemed"
+          item?.transactionType === "Redeemed",
       );
 
     if (filters.tab !== "alltime") {
@@ -76,7 +76,7 @@ export const HistoryFeature = () => {
       transactions = transactions.filter(
         (item: { transactionDate?: string }) =>
           item?.transactionDate &&
-          !dayjs(item.transactionDate).isBefore(startDate)
+          !dayjs(item.transactionDate).isBefore(startDate),
       );
     }
 
@@ -94,7 +94,7 @@ export const HistoryFeature = () => {
         <span className="flex items-center">
           <ChevronLeft className="size-6 text-[#072A72]" />
         </span>
-        <span className="text-[#072A72] text-2xl font-bold leading-[1.2]">
+        <span className="text-[#072A72] text-[20px] font-semibold leading-[1.2]">
           Points History
         </span>
       </div>
@@ -116,14 +116,14 @@ export const HistoryFeature = () => {
       <div className="space-y-4 px-4 pt-3 pb-6">
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-[#072A72]">
+            <h2 className="text-base font-bold text-[#072A72]">
               {viewType === "flickpoints"
                 ? "Transactions History"
                 : "Coupons History"}
             </h2>
 
             {!!filteredTransactions?.length && (
-              <span className="text-sm text-[#6B7280]">
+              <span className="text-xs text-[#6B7280]">
                 {filteredTransactions.length}{" "}
                 {viewType === "flickpoints" ? "transactions" : "coupons"}
               </span>

@@ -60,14 +60,14 @@ export const PointsHistory = () => {
     >
       <CardHeader className="flex flex-row items-center justify-between gap-0 p-0">
         <div>
-          <CardTitle className="text-lg font-bold text-[#072A72]">
+          <CardTitle className="text-base font-semibold text-[#072A72]">
             Points History
           </CardTitle>
-          <p className="text-sm text-slate-500">Recent transactions</p>
+          <p className="text-xs text-slate-500">Recent transactions</p>
         </div>
         <Link
           href={redirectUrl}
-          className="text-sm font-semibold text-[#0D50D8] hover:underline self-center"
+          className="text-xs font-semibold text-[#0D50D8] hover:underline self-center"
         >
           View all
         </Link>
@@ -95,7 +95,7 @@ export const PointsHistory = () => {
                 />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="font-semibold text-[#072A72]">
+                <p className="font-semibold text-sm text-[#072A72]">
                   {item.description}
                 </p>
                 <p className="text-xs text-slate-500">
@@ -104,17 +104,17 @@ export const PointsHistory = () => {
               </div>
               <div className="shrink-0 text-right">
                 <p
-                  className={
+                  className={`text-sm font-bold ${
                     item?.transactionType === "Earned"
-                      ? "font-bold text-[#0BB35A]"
-                      : "font-bold text-[#F54900]"
-                  }
+                      ? "text-[#0BB35A]"
+                      : "text-[#F54900]"
+                  }`}
                 >
                   {item?.transactionType === "Earned"
                     ? `+${item?.points}`
                     : `-${Math.abs(item?.points)}`}
                 </p>
-                <p className="text-xs font-light text-slate-500">pts</p>
+                <p className="text-[10px] font-light text-slate-500">pts</p>
               </div>
             </div>
           ))}

@@ -48,8 +48,8 @@ export const OverviewCard = () => {
         balanceData?.data?.percentageChange == 0
           ? "stable"
           : balanceData?.data?.percentageChange > 0
-          ? "up"
-          : "down",
+            ? "up"
+            : "down",
       statusPercentage: `${balanceData?.data?.percentageChange ?? 0}%`,
       pointSummary: [
         {
@@ -76,26 +76,26 @@ export const OverviewCard = () => {
       //   },
       // ],
       activeCampaignsCount: formatNumber(
-        balanceData?.data?.activeCampaignsCount ?? 0
+        balanceData?.data?.activeCampaignsCount ?? 0,
       ),
     };
   }, [balanceData]);
 
   return (
-    <Card className="rounded-3xl border-0 text-white shadow-lg gap-3 p-6 bg-linear-to-b from-[#0D50D8] via-[#0B42B8] to-[#072A72]">
-      <CardHeader className="space-y-2 p-0 gap-0">
+    <Card className="rounded-3xl border-0 text-white shadow-lg gap-0 p-6 bg-linear-to-b from-[#0D50D8] via-[#0B42B8] to-[#072A72]">
+      <CardHeader className="space-y-0 p-0 gap-0">
         <div className="flex items-center gap-2">
           <span className="flex size-6 items-center justify-center text-amber-400">
             <Sparkles className="size-5" />
           </span>
-          <CardTitle className="text-xs tracking-wider font-extralight text-white/80">
+          <CardTitle className="text-sm tracking-wider font-extralight text-white/80">
             FlickPoints Balance
           </CardTitle>
         </div>
         <div className="flex items-center gap-4">
-          <span className="text-5xl font-bold tracking-tight">
+          <span className="text-[42px] font-bold tracking-tight">
             {isBalanceLoading ? (
-              <Skeleton className="h-[45px] w-[120px] rounded-md" />
+              <Skeleton className="h-[45px] w-[120px] rounded-md my-2" />
             ) : (
               totalPoints
             )}
@@ -107,7 +107,7 @@ export const OverviewCard = () => {
                 "px-2.5 py-0.5 text-sm font-extralight",
                 status === "up"
                   ? "bg-[#00C95020] text-[#7BF1A8]"
-                  : "bg-[#FF000020] text-[#FF0000]"
+                  : "bg-[#FF000020] text-[#FF0000]",
               )}
             >
               {status === "up" ? (
@@ -126,9 +126,9 @@ export const OverviewCard = () => {
           {pointSummary.map((item) => (
             <div
               key={item.label}
-              className="flex h-22 flex-col rounded-xl bg-white/10 p-3 border border-white/10"
+              className="flex h-22 flex-col rounded-xl bg-white/10 p-3 border border-white/10 min-h-25"
             >
-              <p className="text-[0.6rem] font-extralight uppercase tracking-wider text-white/80">
+              <p className="text-[10px] font-extralight uppercase tracking-wider text-white/80">
                 {item.label}
               </p>
               <div className="mt-auto text-lg font-bold">

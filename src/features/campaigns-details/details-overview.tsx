@@ -22,7 +22,7 @@ export const DetailsOverview = ({
     const someSlabShowsInfinity =
       allSlabs.length > 0 &&
       allSlabs.some((s: any) =>
-        INFINITY_SLAB_TYPES.includes(s.slabCalculationType)
+        INFINITY_SLAB_TYPES.includes(s.slabCalculationType),
       );
     return someSlabShowsInfinity;
   }, [campaignDetailsData]);
@@ -48,7 +48,11 @@ export const DetailsOverview = ({
   const { display } = useCountdown(campaignData?.endDate);
 
   return (
-    <div className="bg-linear-to-b from-[#0D50D8] via-[#0B42B8] to-[#072A72] p-4 text-white">
+    <div className="relative overflow-hidden bg-linear-to-b from-[#0D50D8] via-[#0B42B8] to-[#072A72] p-4 text-white">
+      <div className="bg-white/5 size-38 rounded-full absolute -top-19 -right-19"></div>
+
+      <div className="bg-white/5 size-33 rounded-full absolute -bottom-15 -left-10"></div>
+
       <div className="flex items-center gap-3">
         {infinitySlab ? (
           <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-b from-[#FFFFFF] to-[#CDCDCD]">
@@ -63,7 +67,7 @@ export const DetailsOverview = ({
         )}
 
         <div className="space-y-1">
-          <h2 className="text-xl font-bold">{campaignData.name}</h2>
+          <h2 className="text-2xl font-bold">{campaignData.name}</h2>
           <p className="text-sm font-light text-white/80">
             {dayjs(campaignData.startDate).format("MMM D")} -{" "}
             {dayjs(campaignData.endDate).format("MMM D, YYYY")}
@@ -73,7 +77,7 @@ export const DetailsOverview = ({
 
       {/* Metric cards: FlickPoints + Coupons */}
       <div className="mt-4 grid grid-cols-2 gap-3">
-        <div className="rounded-xl bg-white/10 p-3">
+        <div className="rounded-xl bg-white/10 border-white/20 border-[0.72px] p-3">
           <div className="flex items-center gap-1.5 text-[#9CA3AF]">
             <Flame className="size-4 text-[#F8FF20]" strokeWidth={2} />
             <span className="text-[10px] font-light uppercase tracking-wide text-white/70">
@@ -91,7 +95,7 @@ export const DetailsOverview = ({
             </div>
           </div>
         </div>
-        <div className="rounded-xl bg-white/10 p-3">
+        <div className="rounded-xl bg-white/10 border-white/20 border-[0.72px] p-3">
           <div className="flex items-center gap-1.5 text-[#9CA3AF]">
             <Star className="size-4 text-[#FFAA0E]" strokeWidth={2} />
             <span className="text-[10px] font-light uppercase tracking-wide text-white/70">
@@ -115,10 +119,10 @@ export const DetailsOverview = ({
 
       {/* Campaign Ends In countdown */}
       <div className="mt-4 space-y-2">
-        <p className="text-sm font-medium text-white/90">Campaign Ends In</p>
+        <p className="text-xs font-medium text-white/90">Campaign Ends In</p>
         <div className="flex items-center gap-1 max-w-3/4">
           <div className="flex flex-1 flex-col items-center justify-center rounded-xl bg-white/20 py-2">
-            <span className="text-md font-bold tabular-nums text-white">
+            <span className="text-lg font-bold tabular-nums text-white">
               {display.days}
             </span>
             <span className="text-[8px] text-white/80">Days</span>
@@ -127,7 +131,7 @@ export const DetailsOverview = ({
             <span className="text-3xl">:</span>
           </span>
           <div className="flex flex-1 flex-col items-center justify-center rounded-xl bg-white/20 py-2">
-            <span className="text-md font-bold tabular-nums text-white">
+            <span className="text-lg font-bold tabular-nums text-white">
               {display.hours}
             </span>
             <span className="text-[8px] text-white/80">Hours</span>
@@ -136,7 +140,7 @@ export const DetailsOverview = ({
             <span className="text-3xl">:</span>
           </span>
           <div className="flex flex-1 flex-col items-center justify-center rounded-xl bg-white/20 py-2">
-            <span className="text-md font-bold tabular-nums text-white">
+            <span className="text-lg font-bold tabular-nums text-white">
               {display.minutes}
             </span>
             <span className="text-[8px] text-white/80">Minutes</span>
@@ -145,7 +149,7 @@ export const DetailsOverview = ({
             <span className="text-3xl">:</span>
           </span>
           <div className="flex flex-1 flex-col items-center justify-center rounded-xl bg-white/20 py-2">
-            <span className="text-md font-bold tabular-nums text-white">
+            <span className="text-lg font-bold tabular-nums text-white">
               {display.seconds}
             </span>
             <span className="text-[8px] text-white/80">Seconds</span>

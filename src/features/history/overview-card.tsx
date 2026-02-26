@@ -17,7 +17,7 @@ export const OverviewCard: React.FC<OverviewCardProps> = ({
   isLoading = false,
 }) => {
   const [cardType, setCardType] = useState<"flickpoints" | "coupons">(
-    "flickpoints"
+    "flickpoints",
   );
 
   const {
@@ -44,7 +44,11 @@ export const OverviewCard: React.FC<OverviewCardProps> = ({
   };
 
   return (
-    <div className="bg-linear-to-b from-[#0D50D8] via-[#0B42B8] to-[#072A72] px-4 py-6 flex flex-col gap-6 shadow-lg min-h-60">
+    <div className="bg-linear-to-b relative overflow-hidden from-[#0D50D8] via-[#0B42B8] to-[#072A72] px-4 py-6 flex flex-col gap-6 shadow-lg min-h-60">
+      <div className="bg-white/5 size-38 rounded-full absolute -top-15 -right-15"></div>
+
+      <div className="bg-white/5 size-33 rounded-full absolute -bottom-5 -left-10"></div>
+
       <div className="flex justify-between items-center">
         <div className="flex gap-3 items-center">
           {cardType === "coupons" ? (
@@ -62,10 +66,10 @@ export const OverviewCard: React.FC<OverviewCardProps> = ({
           )}
 
           <div>
-            <div className="text-white/80 font-light">
+            <div className="text-white/80 font-light text-sm">
               Balance {cardType === "flickpoints" ? "FlickPoints" : "Coupons"}
             </div>
-            <div className="text-white text-3xl font-bold leading-tight">
+            <div className="text-white text-2xl font-bold leading-tight">
               {isLoading ? (
                 <Skeleton className="h-[35px] w-[100px] rounded-md" />
               ) : cardType === "flickpoints" ? (
@@ -102,11 +106,11 @@ export const OverviewCard: React.FC<OverviewCardProps> = ({
 
       <div className="flex gap-4">
         <div className="flex-1 gap-1 bg-white/10 border border-white/20 rounded-xl p-3 flex flex-col items-start">
-          <span className="flex items-center gap-2 text-white/80 text-sm font-light">
+          <span className="flex items-center gap-2 text-white/80 text-xs font-light">
             <TrendingUp className="size-4 text-[#0BB35A]" />
             Earned
           </span>
-          <span className="text-white text-md font-bold">
+          <span className="text-white text-sm font-bold">
             {isLoading ? (
               <Skeleton className="h-[20px] w-[50px] rounded-md" />
             ) : cardType === "flickpoints" ? (
@@ -118,11 +122,11 @@ export const OverviewCard: React.FC<OverviewCardProps> = ({
         </div>
 
         <div className="flex-1 gap-1 bg-white/10 border border-white/20 rounded-xl p-3 flex flex-col items-start">
-          <span className="flex items-center gap-2 text-white/80 text-sm font-light">
+          <span className="flex items-center gap-2 text-white/80 text-xs font-light">
             <TrendingDown className="size-4 text-[#FF0000]" />
             Redeemed
           </span>
-          <span className="text-white text-md font-bold">
+          <span className="text-white text-sm font-bold">
             {isLoading ? (
               <Skeleton className="h-[20px] w-[50px] rounded-md" />
             ) : cardType === "flickpoints" ? (

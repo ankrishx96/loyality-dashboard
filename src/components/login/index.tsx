@@ -67,7 +67,7 @@ export function OTPBasedLogin({
       //   locationOwnerNo: response.data.phoneNumber ?? "",
       //   locationName: first?.shopName ?? "",
       // });
-      setOtpResponse("1234");
+      setOtpResponse(1234);
       toast.success("OTP sent to your phone");
       setTimeout(() => otpInputRef.current?.focus(), 100);
       setStep("otp");

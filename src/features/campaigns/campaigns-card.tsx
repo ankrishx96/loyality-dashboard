@@ -78,7 +78,7 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
                 )}
               </span>
               <div>
-                <h3 className="font-bold text-[#072A72]">
+                <h3 className="font-semibold text-based text-[#072A72]">
                   {campaignData.name}
                 </h3>
                 <span className="inline-flex items-center gap-1 text-[#6B7280]">
@@ -119,7 +119,7 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
             </Badge> */}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Badge className="rounded-full border-0 bg-[#E9F5FF] text-[#0D50D8] font-semibold">
+            <Badge className="text-xs rounded-full border-0 bg-[#E9F5FF] text-[#0D50D8] font-semibold">
               <Award className="size-3.5 text-[#0D50D8]" />#
               {campaignData.rank ? campaignData.rank : "--"}
             </Badge>
@@ -127,7 +127,7 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
 
           <div className="space-y-1 mt-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#6B7280]">
+              <span className="text-sm font-semibold text-[#6B7280]">
                 Programs
               </span>
               <span className="text-xs font-semibold text-[#0D50D8]">
@@ -149,7 +149,7 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
                     <CarouselItem key={item.label} className="pl-2 basis-auto!">
                       <Badge
                         className={clsx(
-                          "gap-1.5 w-full justify-start border-0 px-2.5 py-1.5 text-xs rounded-full whitespace-nowrap cursor-pointer",
+                          "text-[11.04px]! gap-1.5 w-full justify-start border-0 px-2.5 py-1.5 text-xs rounded-full whitespace-nowrap cursor-pointer",
                           item.complete
                             ? "bg-[#F0FDF4] text-[#072A72] border-[#0BB35A30] border-[0.72px] font-semibold"
                             : "bg-[#F9FAFB] text-[#6B7280] font-light border-[#E8E8ED] border-[0.72px]",
@@ -184,7 +184,7 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
               <span className="text-slate-500 font-light text-xs">
                 Flickpoints
               </span>
-              <span className="font-bold text-[#0BB35A]">
+              <span className="text-base font-bold text-[#0BB35A]">
                 {campaignData.flickpoints}
               </span>
             </span>

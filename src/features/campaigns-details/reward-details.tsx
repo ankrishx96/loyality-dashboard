@@ -120,12 +120,14 @@ function SlabCard({ slab }: { slab: SlabUi }) {
             </div>
           )}
           <div>
-            <p className="font-semibold text-[#072A72]">{slab.title}</p>
-            <p className="text-[0.9rem] text-[#000000]">{slab.subtitle}</p>
+            <p className="font-semibold text-base text-[#072A72]">
+              {slab.title}
+            </p>
+            <p className="text-sm text-[#000000]">{slab.subtitle}</p>
           </div>
         </div>
         {slab.badge === "Achieved" && (
-          <Badge className="rounded-full border-0 bg-[#0BB35A] text-white px-3 py-1 font-normal shrink-0">
+          <Badge className="text-xs rounded-full border-0 bg-[#0BB35A] text-white px-2 py-0.5 font-normal shrink-0">
             {slab.badge}
           </Badge>
         )}
@@ -136,10 +138,10 @@ function SlabCard({ slab }: { slab: SlabUi }) {
             key={rowIdx}
             className={`flex justify-between text-sm ${row.rowBg} p-3 rounded-md`}
           >
-            <span className={`font-semibold ${slab.rowLabelColor}`}>
+            <span className={`font-semibold text-xs ${slab.rowLabelColor}`}>
               {row.label}
             </span>
-            <span className={`font-bold ${slab.rowValueColor}`}>
+            <span className={`font-bold text-xs ${slab.rowValueColor}`}>
               {row.value
                 .split(/(\*\*.*?\*\*)/g)
                 .map((part: string, i: number) =>
@@ -199,14 +201,14 @@ export function RewardDetails({
   return (
     <Drawer open={open} onOpenChange={toggle}>
       <DrawerContent>
-        <div className="no-scrollbar overflow-y-auto px-6 pb-6 space-y-4 mt-6">
+        <div className="no-scrollbar overflow-y-auto px-5 pb-5 space-y-4 mt-6">
           <div className="grid grid-cols-2 gap-3">
             {summaryCards.map((card, i) => (
               <div key={i} className={`rounded-xl ${card.bg} p-3`}>
                 <p className="text-xs font-medium text-[#6B7280]">
                   {card.label}
                 </p>
-                <p className={`text-lg font-bold ${card.valueColor}`}>
+                <p className={`text-base font-bold ${card.valueColor}`}>
                   {card.value}
                 </p>
               </div>
@@ -214,8 +216,8 @@ export function RewardDetails({
           </div>
 
           <div className="flex items-start gap-2 rounded-xl bg-[#FFEFD3] p-3">
-            <Info className="size-4 shrink-0 mt-0.5" />
-            <p className="text-sm text-[#333333]">
+            <Info className="size-3.5 shrink-0 mt-0.5" />
+            <p className="text-xs text-[#333333]">
               <span className="font-bold">Important:</span> Only the highest
               slab achieved will be rewarded at the end of the campaign.
             </p>

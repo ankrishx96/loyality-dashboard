@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Poppins } from "next/font/google";
 
 import { Toaster } from "@/components/ui/sonner";
 import { TENANT_CONFIG } from "@/config";
 import Providers from "@/providers";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const poppins = Poppins({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-poppins",
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata: Metadata = {
@@ -40,9 +37,7 @@ export default function RootLayout({
       }
       suppressHydrationWarning
     >
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#f9fafb]`}
-      >
+      <body className={`${poppins.variable}  antialiased bg-[#f9fafb]`}>
         <Providers>{children}</Providers>
         <Toaster
           position="bottom-center"

@@ -100,13 +100,13 @@ export const ActiveCampaignsCard = () => {
   return (
     <section className="space-y-2">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-[#072A72] px-4">
+        <h2 className="text-base font-semibold text-[#072A72] px-4">
           Active Campaigns
         </h2>
 
         <Link
           href={viewAllUrl}
-          className="text-sm font-semibold text-[#0D50D8] hover:underline"
+          className="text-xs font-semibold text-[#0D50D8] hover:underline"
         >
           View all
         </Link>
@@ -144,7 +144,7 @@ export const ActiveCampaignsCard = () => {
                 className="overflow-hidden border border-slate-200 bg-white shadow-sm gap-0 p-0"
                 style={{ boxShadow: "0px 2px 8px 0px rgba(7, 42, 114, 0.08)" }}
               >
-                <CardContent className="space-y-3 p-4">
+                <CardContent className="space-y-3 p-3.5">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Icon
@@ -153,7 +153,7 @@ export const ActiveCampaignsCard = () => {
                         }
                         className="size-5 text-[#0D50D8]"
                       />
-                      <h3 className="font-bold text-[#072A72]">
+                      <h3 className="font-bold text-[#072A72] text-sm">
                         {campaign.name}
                       </h3>
                     </div>
@@ -174,7 +174,7 @@ export const ActiveCampaignsCard = () => {
                       <span className="text-xs font-semibold text-[#6B7280]">
                         Programs
                       </span>
-                      <span className="text-xs font-semibold text-[#0D50D8]">
+                      <span className="text-[10px] font-semibold text-[#0D50D8]">
                         {campaign.programsComplete}/{campaign.programsTotal}{" "}
                         Complete
                       </span>
@@ -196,7 +196,7 @@ export const ActiveCampaignsCard = () => {
                             >
                               <Badge
                                 className={clsx(
-                                  "gap-1.5 w-full justify-start border-0 px-2.5 py-1.5 text-xs rounded-full whitespace-nowrap",
+                                  "text-[10px]! gap-1.5 w-full justify-start border-0 px-2.5 py-1.5 text-xs rounded-full whitespace-nowrap",
                                   item.complete
                                     ? "bg-[#F0FDF4] text-[#072A72] border-[#0BB35A30] border-[0.72px] font-semibold"
                                     : "bg-[#F9FAFB] text-[#6B7280] font-light border-[#E8E8ED] border-[0.72px]",
@@ -230,16 +230,16 @@ export const ActiveCampaignsCard = () => {
                       </span>
                     </span> */}
                     <span className="flex flex-col bg-[#F9FAFB] rounded-xl p-2 gap-1">
-                      <span className="text-slate-500 font-light text-xs">
+                      <span className="text-slate-500 font-light text-[9px]">
                         Flickpoints
                       </span>
-                      <span className="font-bold text-[#0BB35A]">
+                      <span className="font-bold text-sm text-[#0BB35A]">
                         {campaign.flickpoints}
                       </span>
                     </span>
                   </div>
                   <Button
-                    className="w-full rounded-xl bg-[#0D50D8] py-2.5 text-sm font-medium text-white hover:bg-[#0D50D8]/90"
+                    className="w-full rounded-2xl bg-[#0D50D8] py-2.5 text-xs font-medium text-white hover:bg-[#0D50D8]/90"
                     onClick={() => handleViewCampaign(campaign.id)}
                   >
                     View Campaign

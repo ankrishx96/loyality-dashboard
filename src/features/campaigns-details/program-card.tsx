@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import clsx from "clsx";
-import { Package } from "lucide-react";
+import { Info, Package } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ProgressWithMarker } from "./progess-w-marker";
 import { RewardDetails } from "./reward-details";
@@ -56,14 +56,14 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({ programData }) => {
             <div className="flex items-center gap-2">
               <span
                 className={clsx(
-                  "flex size-11 shrink-0 items-center justify-center rounded-xl text-[#0D50D8] bg-[#0D50D812]"
+                  "flex size-11 shrink-0 items-center justify-center rounded-xl text-[#0D50D8] bg-[#0D50D812]",
                 )}
               >
                 <Package className="size-6" strokeWidth={2} />
               </span>
               <div className="flex flex-col gap-1">
                 <h3
-                  className="font-bold text-[#072A72]"
+                  className="font-bold text-[#072A72] text-base"
                   style={{ lineHeight: "1" }}
                 >
                   {programDetails.name}
@@ -90,23 +90,25 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({ programData }) => {
             </Badge> */}
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-3">
             <div className="flex flex-col bg-[#F4F7FE] rounded-2xl p-3">
-              <span className="text-[#6B7280] font-medium text-xs">
+              <div className="text-[#6B7280] font-medium text-xs flex justify-between gap-2">
                 Units Achieved
-              </span>
+                <Info className="text-[#6B7280] size-4" />
+              </div>
 
-              <span className="text-[#0D50D8] font-bold text-md">
+              <span className="text-[#0D50D8] font-bold text-base">
                 {programDetails.unitsAchieved}
               </span>
             </div>
             <div className="flex flex-col bg-[#E9FDF2] rounded-2xl p-3">
               <div className="flex items-center justify-between gap-1">
-                <span className="text-[#6B7280] font-medium text-xs">
+                <div className="text-[#6B7280] font-medium text-xs flex justify-between gap-2">
                   FlickPoints Earned
-                </span>
+                  <Info className="text-[#6B7280] size-4" />
+                </div>
               </div>
-              <span className="text-[#0BB35A] font-bold text-md">
+              <span className="text-[#0BB35A] font-bold text-base">
                 {programDetails.flickpointsEarned}
               </span>
             </div>
@@ -121,7 +123,7 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({ programData }) => {
 
           <div className="mt-3 flex items-center gap-2 justify-between bg-linear-to-r from-[#EFF4FF] via-[#BFD4FF] to-[#ECF2FE] px-3 py-2 rounded-full">
             <span className="text-xs text-[#282828] font-normal">
-              Click on "Reward Details" for more info about reward calculation
+              Click on "Reward Details" for more info.
             </span>
 
             <Button

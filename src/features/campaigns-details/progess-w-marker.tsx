@@ -55,23 +55,23 @@ export const ProgressWithMarker: React.FC<ProgressWithMarkerProps> = ({
   } = useMemo(() => {
     const slabs = Array.isArray(allSlabs) ? allSlabs : [];
     const sorted = [...slabs].sort(
-      (a, b) => a.slabStartPercentage - b.slabStartPercentage
+      (a, b) => a.slabStartPercentage - b.slabStartPercentage,
     );
     const achieved = sorted.filter((s) => s.slabStartPercentage <= achievement);
     const currentSlab =
       achieved.length > 0 ? achieved[achieved.length - 1] : null;
     const previousSlab =
       currentSlab != null
-        ? achieved
+        ? (achieved
             .filter(
-              (s) => s.slabStartPercentage < currentSlab.slabStartPercentage
+              (s) => s.slabStartPercentage < currentSlab.slabStartPercentage,
             )
-            .pop() ?? null
+            .pop() ?? null)
         : null;
     const nextSlab =
       sorted.find((s) => s.slabStartPercentage > achievement) ?? null;
     const three = [previousSlab, currentSlab, nextSlab].filter(
-      (s): s is SlabMarker => s != null
+      (s): s is SlabMarker => s != null,
     );
     const minVal =
       three.length > 0
@@ -106,7 +106,7 @@ export const ProgressWithMarker: React.FC<ProgressWithMarkerProps> = ({
     const safeMax = max ?? 1;
     const percent = Math.max(
       0,
-      Math.min(100, ((current ?? achievement) / safeMax) * 100)
+      Math.min(100, ((current ?? achievement) / safeMax) * 100),
     );
     return (
       <div className="space-y-1">
@@ -172,7 +172,7 @@ export const ProgressWithMarker: React.FC<ProgressWithMarkerProps> = ({
             top: 0,
           }}
         >
-          <span className="text-xs font-semibold text-[#181818]">
+          <span className="text-[10px] font-medium text-[#181818]">
             {achievement}
           </span>
           <svg
@@ -231,7 +231,7 @@ export const ProgressWithMarker: React.FC<ProgressWithMarkerProps> = ({
               <div className="-translate-y-1/2">
                 <SlabIcon role={role} />
               </div>
-              <span className="text-[10px] font-medium text-[#6B7280] bg-slate-100 px-1.5 py-0.5 rounded-full whitespace-nowrap">
+              <span className="text-xs font-medium text-[#6B7280] bg-slate-100 px-1.5 py-0.5 rounded-full whitespace-nowrap">
                 {slab.slabStartPercentage}+
               </span>
             </div>

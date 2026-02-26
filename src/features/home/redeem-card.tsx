@@ -25,7 +25,7 @@ export const RedeemCard = () => {
       <CardHeader className="gap-0 p-0">
         <CardTitle className="text-lg font-semibold text-[#072A72]">
           <div className="flex items-center justify-between gap-2">
-            <span>Redeem Your Points</span>
+            <span className="text-base">Redeem Your Points</span>
             <Badge className="rounded-full border-0 bg-[#FFE9C2] text-[#B86B0C] px-2 py-1 font-semibold">
               Coming Soon
             </Badge>
@@ -46,7 +46,7 @@ export const RedeemCard = () => {
             >
               <option.icon className="size-6" strokeWidth={2} />
             </span>
-            <span className="text-sm font-semibold text-[#072A72]">
+            <span className="text-xs font-semibold text-[#072A72]">
               {option.name}
             </span>
           </Button>

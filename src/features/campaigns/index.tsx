@@ -70,7 +70,7 @@ export const CampaignsFeature = () => {
         })(),
         rank: data?.rank,
         programsComplete: data?.criterias?.filter(
-          (criteria: any) => criteria?.isComplete
+          (criteria: any) => criteria?.isComplete,
         ).length,
         programsTotal: data?.criterias?.length,
         programItems: data?.criterias?.map((criteria: any) => ({
@@ -85,7 +85,7 @@ export const CampaignsFeature = () => {
           const someSlabShowsInfinity =
             allSlabs.length > 0 &&
             allSlabs.some((s: any) =>
-              INFINITY_SLAB_TYPES.includes(s.slabCalculationType)
+              INFINITY_SLAB_TYPES.includes(s.slabCalculationType),
             );
           return someSlabShowsInfinity;
         })(),
@@ -93,11 +93,11 @@ export const CampaignsFeature = () => {
 
     const query = searchQuery.trim().toLowerCase();
     const byStatus = list.filter(
-      (c: any) => (c.status ?? "active").toLowerCase() === activeTab
+      (c: any) => (c.status ?? "active").toLowerCase() === activeTab,
     );
     const bySearch = query
       ? byStatus.filter((c: any) =>
-          (c.name ?? "").toLowerCase().includes(query)
+          (c.name ?? "").toLowerCase().includes(query),
         )
       : byStatus;
 
@@ -115,7 +115,7 @@ export const CampaignsFeature = () => {
         <span className="flex items-center">
           <ChevronLeft className="size-6 text-[#072A72]" />
         </span>
-        <span className="text-[#072A72] text-2xl font-bold leading-[1.2]">
+        <span className="text-[#072A72] text-[20px] font-semibold leading-[1.2]">
           Campaigns
         </span>
       </div>
@@ -127,7 +127,7 @@ export const CampaignsFeature = () => {
           placeholder="Search campaigns..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="h-10 rounded-xl bg-[#F9FAFB] border-[#ECECEC] border pl-10 pr-4 text-slate-700 placeholder:text-slate-500 placeholder:text-sm focus-visible:ring-0 focus-visible:ring-offset-0"
+          className="h-10 text-sm rounded-xl bg-[#F9FAFB] border-[#ECECEC] border pl-10 pr-4 text-slate-700 placeholder:text-slate-500 placeholder:text-sm focus-visible:ring-0 focus-visible:ring-offset-0"
           aria-label="Search campaigns"
         />
       </div>
@@ -143,9 +143,9 @@ export const CampaignsFeature = () => {
               key={tab.value}
               value={tab.value}
               className={clsx(
-                "flex-1 rounded-xl px-4 py-2 text-sm font-medium transition-colors",
+                "text-sm flex-1 rounded-xl px-4 py-2 font-medium transition-colors",
                 "data-[state=active]:bg-white data-[state=active]:text-[#0D50D8] data-[state=active]:shadow-none data-[state=active]:font-semibold",
-                "data-[state=inactive]:text-[#6B7280] data-[state=inactive]:hover:text-slate-700"
+                "data-[state=inactive]:text-[#6B7280] data-[state=inactive]:hover:text-slate-700 font-normal",
               )}
             >
               {tab.label}
@@ -161,7 +161,7 @@ export const CampaignsFeature = () => {
       )}
 
       {!isActiveCampaignsLoading && (
-        <div className="space-y-6 px-4 py-6">
+        <div className="space-y-6 p-4">
           {filteredCampaigns?.length === 0 ? (
             <p className="text-center text-slate-500 py-8">
               {searchQuery.trim()
