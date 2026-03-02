@@ -8,7 +8,7 @@ import { RedeemCard } from "./redeem-card";
 
 export const HomeFeature = () => {
   return (
-    <div className="space-y-6 px-4 py-6">
+    <div className="space-y-6 p-4">
       <OverviewCard />
       <RedeemCard />
       <ActiveCampaignsCard />

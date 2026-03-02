@@ -28,7 +28,7 @@ export function BottomNav() {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 flex flex-col bg-white border-t border-[#F0F0F0]">
       <nav
-        className="flex gap-0.5 items-center justify-around p-3"
+        className="flex gap-0.5 items-center justify-around p-2"
         aria-label="Bottom navigation"
       >
         {bottomNavItems.map((item) => {
@@ -43,6 +43,7 @@ export function BottomNav() {
           );
 
           if (item.disabled) {
+            return null;
             return (
               <span
                 key={item.id}

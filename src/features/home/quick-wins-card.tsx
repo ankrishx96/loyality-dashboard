@@ -153,7 +153,7 @@ export const QuickWinsCard = () => {
         })}
 
         {quickWinsItems.length === 0 && (
-          <div className="px-4 py-8 text-center text-slate-500 font-medium">
+          <div className="px-4 py-8 text-center text-slate-500 font-medium text-sm">
             No Quick wins found
           </div>
         )}

@@ -1,10 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export", // Important for static export
-  images: {
-    unoptimized: true, // Required for Netlify static deploy
-  },
+  /* config options here */
 };
 
 export default nextConfig;

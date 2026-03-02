@@ -4,7 +4,7 @@
 
 ## 📝 Project Overview
 
-Field Assist Loyalty Dashboard (LoyalityFE) is a rewards and engagement platform for field teams and retailers. It lets users earn **FlickPoints** on orders, join brand campaigns, track progress, compete on leaderboards, and redeem rewards—all in one place.
+Field Assist Loyalty Dashboard (LoyaltyFE) is a rewards and engagement platform for field teams and retailers. It lets users earn **FlickPoints** on orders, join brand campaigns, track progress, compete on leaderboards, and redeem rewards—all in one place.
 
 ## 🚀 Features
 

@@ -125,16 +125,17 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
             </Badge>
           </div>
 
-          <div className="space-y-1 mt-4">
+          <div className="space-y-3 mt-4">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold text-[#6B7280]">
+              <span className="text-xs font-semibold text-[#6B7280]">
                 Programs
               </span>
-              <span className="text-xs font-semibold text-[#0D50D8]">
+              <span className="text-[10px] font-semibold text-[#6B7280]">
                 {campaignData.programsComplete}/{campaignData.programsTotal}{" "}
                 Complete
               </span>
             </div>
+
             <div data-program-tags className="w-full">
               <Carousel
                 opts={{
@@ -149,22 +150,23 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
                     <CarouselItem key={item.label} className="pl-2 basis-auto!">
                       <Badge
                         className={clsx(
-                          "text-[11.04px]! gap-1.5 w-full justify-start border-0 px-2.5 py-1.5 text-xs rounded-full whitespace-nowrap cursor-pointer",
+                          "text-[10px]! gap-1.5 w-full justify-start border-0 px-2.5 py-1.5 text-xs rounded-full whitespace-nowrap",
                           item.complete
                             ? "bg-[#F0FDF4] text-[#072A72] border-[#0BB35A30] border-[0.72px] font-semibold"
-                            : "bg-[#F9FAFB] text-[#6B7280] font-light border-[#E8E8ED] border-[0.72px]",
+                            : "bg-[#F9FAFB] text-[#6B7280] border-[#0BB35A] border-[0.72px]",
                         )}
                       >
-                        {item.complete ? (
-                          <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#0BB35A]">
-                            <Check
-                              className="size-3 text-white"
-                              strokeWidth={2}
-                            />
-                          </span>
-                        ) : (
-                          <span className="size-3.5 rounded-full bg-[#E8E8ED] border border-[#E8E8ED]" />
-                        )}
+                        <span
+                          className={clsx(
+                            "flex size-4 shrink-0 items-center justify-center rounded-full ",
+                            item.complete ? "bg-[#0BB35A]" : "bg-[#A9A9A9]",
+                          )}
+                        >
+                          <Check
+                            className="size-3 text-white"
+                            strokeWidth={2}
+                          />
+                        </span>
                         {item.label}
                       </Badge>
                     </CarouselItem>
@@ -173,21 +175,30 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
               </Carousel>
             </div>
           </div>
-          <div className="grid grid-cols-1 gap-2 text-sm">
-            {/* <span className="flex flex-col bg-[#F9FAFB] rounded-xl p-2 gap-1">
-              <span className="text-slate-500 font-light text-xs">Coupons</span>
-              <span className="font-bold text-[#8B5CF6]">
-                {campaignData.coupons}
-              </span>
-            </span> */}
-            <span className="flex flex-col bg-[#F9FAFB] rounded-xl p-2 gap-1">
-              <span className="text-slate-500 font-light text-xs">
-                Flickpoints
-              </span>
-              <span className="text-base font-bold text-[#0BB35A]">
+          <div className="grid grid-cols-2 gap-2 text-sm">
+            <div className="flex col-span-full bg-[#F5F5F5] rounded-full px-3 py-1.5 gap-1 justify-between">
+              <div className="flex gap-2 items-center align-middle">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M7.74181 10.0256L9.89017 11.6514C10.045 11.7547 10.1998 11.7579 10.3547 11.6611C10.5095 11.5643 10.5547 11.4256 10.4902 11.245L9.67727 8.5547L11.7869 7.04505C11.9417 6.92892 11.9869 6.78376 11.9224 6.60957C11.8579 6.43538 11.7353 6.34829 11.5547 6.34829H8.9805L8.10955 3.52252C8.04503 3.34188 7.92245 3.25156 7.74181 3.25156C7.56117 3.25156 7.43859 3.34188 7.37408 3.52252L6.50312 6.34829H3.92897C3.74833 6.34829 3.62575 6.43538 3.56123 6.60957C3.49672 6.78376 3.54188 6.92892 3.69672 7.04505L5.80636 8.5547L4.99347 11.245C4.92895 11.4256 4.97411 11.5643 5.12895 11.6611C5.28379 11.7579 5.43862 11.7547 5.59346 11.6514L7.74181 10.0256ZM7.74181 15.4836C6.67086 15.4836 5.66443 15.2804 4.72251 14.874C3.78059 14.4675 2.96124 13.9159 2.26448 13.2191C1.56772 12.5224 1.01611 11.703 0.609668 10.7611C0.203223 9.8192 0 8.81276 0 7.74181C0 6.67086 0.203223 5.66443 0.609668 4.72251C1.01611 3.78059 1.56772 2.96124 2.26448 2.26448C2.96124 1.56772 3.78059 1.01611 4.72251 0.609668C5.66443 0.203223 6.67086 0 7.74181 0C8.81276 0 9.8192 0.203223 10.7611 0.609668C11.703 1.01611 12.5224 1.56772 13.2191 2.26448C13.9159 2.96124 14.4675 3.78059 14.874 4.72251C15.2804 5.66443 15.4836 6.67086 15.4836 7.74181C15.4836 8.81276 15.2804 9.8192 14.874 10.7611C14.4675 11.703 13.9159 12.5224 13.2191 13.2191C12.5224 13.9159 11.703 14.4675 10.7611 14.874C9.8192 15.2804 8.81276 15.4836 7.74181 15.4836ZM7.74181 13.9353C9.45791 13.9353 10.9192 13.332 12.1256 12.1256C13.332 10.9192 13.9353 9.45791 13.9353 7.74181C13.9353 6.02571 13.332 4.56444 12.1256 3.35801C10.9192 2.15158 9.45791 1.54836 7.74181 1.54836C6.02571 1.54836 4.56444 2.15158 3.35801 3.35801C2.15158 4.56444 1.54836 6.02571 1.54836 7.74181C1.54836 9.45791 2.15158 10.9192 3.35801 12.1256C4.56444 13.332 6.02571 13.9353 7.74181 13.9353Z"
+                    fill="#FFB020"
+                  />
+                </svg>
+
+                <span className="text-[#6B7280] font-semibold text-[10px]">
+                  Flickpoints
+                </span>
+              </div>
+              <span className="font-bold text-sm text-[#0BB35A]">
                 {campaignData.flickpoints}
               </span>
-            </span>
+            </div>
           </div>
         </CardContent>
       </Card>

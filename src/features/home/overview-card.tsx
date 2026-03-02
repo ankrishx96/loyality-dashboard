@@ -8,7 +8,13 @@ import { formatNumber } from "@/utils/common";
 import { getErrorFromApi } from "@/utils/helperFunctions";
 import { useQuery } from "@tanstack/react-query";
 import clsx from "clsx";
-import { ChevronRight, Sparkles, TrendingDown, TrendingUp } from "lucide-react";
+import {
+  ChevronRight,
+  CircleStar,
+  Sparkles,
+  TrendingDown,
+  TrendingUp,
+} from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import { toast } from "sonner";
@@ -89,7 +95,7 @@ export const OverviewCard = () => {
       <CardHeader className="space-y-0 p-0 gap-0">
         <div className="flex items-center gap-2">
           <span className="flex size-6 items-center justify-center text-amber-400">
-            <Sparkles className="size-5" />
+            <CircleStar className="size-5" />
           </span>
           <CardTitle className="text-sm tracking-wider font-extralight text-white/80">
             FlickPoints Balance
@@ -110,7 +116,7 @@ export const OverviewCard = () => {
                 "px-2.5 py-0.5 text-sm font-extralight",
                 status === "up"
                   ? "bg-[#00C95020] text-[#7BF1A8]"
-                  : "bg-[#FF000020] text-[#FF0000]",
+                  : "bg-[#FFF3F31A] text-[#FF6E6E]",
               )}
             >
               {status === "up" ? (

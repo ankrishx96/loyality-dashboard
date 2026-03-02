@@ -143,7 +143,7 @@ export const HistoryFeature = () => {
               />
             ))
           ) : (
-            <div className="px-4 py-8 text-center text-slate-500 font-medium">
+            <div className="px-4 py-8 text-center text-slate-500 font-medium text-sm">
               No {viewType === "flickpoints" ? "transactions" : "coupons"} to
               display at this moment.
             </div>
@@ -162,13 +162,13 @@ const HistoryCardSkeleton = () => {
           <Skeleton className="size-12 rounded-lg" />
         </div>
 
-        <div className="flex flex-col flex-1">
+        <div className="flex flex-col flex-1 overflow-hidden w-full">
           <div className="flex justify-between">
             <div className="flex-1">
               <Skeleton className="h-6 w-28 mb-2 rounded-md" />
               <Skeleton className="h-3 w-36 rounded-md" />
             </div>
-            <div className="flex flex-col items-end ml-2 gap-1 min-w-[80px]">
+            <div className="flex flex-col items-end ml-2 gap-1 min-w-[40px]">
               <Skeleton className="h-6 w-12 rounded-md mb-1" />
               <Skeleton className="h-4 w-10 rounded-md" />
             </div>

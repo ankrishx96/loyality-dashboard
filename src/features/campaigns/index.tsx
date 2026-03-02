@@ -163,7 +163,7 @@ export const CampaignsFeature = () => {
       {!isActiveCampaignsLoading && (
         <div className="space-y-6 p-4">
           {filteredCampaigns?.length === 0 ? (
-            <p className="text-center text-slate-500 py-8">
+            <p className="text-center text-slate-500 py-8 text-sm">
               {searchQuery.trim()
                 ? "No campaigns match your search."
                 : `No ${activeTab} campaigns.`}

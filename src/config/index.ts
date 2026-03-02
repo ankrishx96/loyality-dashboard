@@ -1,8 +1,8 @@
 const TENANT_CONFIG = {
   tenantId: "pulse",
-  name: "Loyality Dashboard",
+  name: "Loyalty Dashboard",
   branding: {
-    brandName: "Loyality Dashboard",
+    brandName: "Loyalty Dashboard",
     logoUrl: "/assets/pulse-logo.svg",
     banner: "/assets/pulse-banner.jpg",
     primaryColor: "#0052cc",
