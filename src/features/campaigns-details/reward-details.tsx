@@ -168,14 +168,30 @@ export function RewardDetails({
   toggle: () => void;
   data: any;
 }) {
-  const achievement = data?.achievement;
-  const allSlabs: Slab[] = data?.allSlabs ?? [];
-  const idx = allSlabs.findIndex((s) => s.slabStartPercentage === achievement);
-  const currentSlab = idx >= 0 ? allSlabs[idx] : null;
+  console.log(data);
+
+  const achievement = Number(data?.achievement ?? 0);
+  const allSlabs: Slab[] = Array.isArray(data?.allSlabs) ? data.allSlabs : [];
+
+  // Sort once so slab grouping works even if API order changes.
+  const allSlabsSorted = [...allSlabs].sort(
+    (a, b) => a.slabStartPercentage - b.slabStartPercentage,
+  );
+
+  // Current slab is the highest crossed threshold.
+  const currentSlab =
+    allSlabsSorted.filter((s) => s.slabStartPercentage <= achievement).at(-1) ??
+    null;
 
   const currentArr = currentSlab ? [currentSlab] : [];
-  const previousArr = idx >= 0 ? allSlabs.slice(idx + 1) : [];
-  const nextArr = idx >= 0 ? allSlabs.slice(0, idx) : allSlabs;
+  const previousArr = currentSlab
+    ? allSlabsSorted
+        .filter((s) => s.slabStartPercentage < currentSlab.slabStartPercentage)
+        .sort((a, b) => b.slabStartPercentage - a.slabStartPercentage)
+    : [];
+  const nextArr = allSlabsSorted
+    .filter((s) => s.slabStartPercentage > achievement)
+    .sort((a, b) => a.slabStartPercentage - b.slabStartPercentage);
 
   const slabs: SlabUi[] = [
     ...mapSlabsToUi(currentArr, "current", currentSlab, achievement),

@@ -1,6 +1,14 @@
 import { Card, CardContent } from "@/components/ui/card";
 import clsx from "clsx";
-import { Award, Check, Clock, Infinity, TrendingUp } from "lucide-react";
+import {
+  Award,
+  Check,
+  CircleCheck,
+  CircleCheckBig,
+  Clock,
+  Infinity,
+  TrendingUp,
+} from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import {
@@ -9,7 +17,7 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { CampaignSheet } from "./campaign-sheet";
 
 export interface ProgramDetails {
@@ -31,6 +39,7 @@ interface CampaignsCardProps {
     programsTotal: number;
     programItems: ProgramDetails[];
     infinitySlab: boolean;
+    status: "active" | "completed";
   };
 }
 
@@ -53,6 +62,10 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
     setSelectedProgram(null);
   };
 
+  const isCompleted = useMemo(
+    () => campaignData?.status === "completed",
+    [campaignData?.status],
+  );
   return (
     <>
       <Card
@@ -62,33 +75,53 @@ export const CampaignsCard: React.FC<CampaignsCardProps> = ({
       >
         <CardContent className="space-y-3 p-4">
           <div className="flex items-start justify-between">
-            <div className="flex items-center gap-2">
-              <span
-                className={clsx(
-                  "flex size-11 shrink-0 items-center justify-center rounded-xl text-white",
-                  campaignData.infinitySlab
-                    ? "bg-linear-to-b from-[#0D50D8] to-[#072A72]"
-                    : "bg-linear-to-b from-[#0BB35A] to-[#059669]",
-                )}
-              >
-                {campaignData.infinitySlab ? (
-                  <Infinity className="size-5.5" />
-                ) : (
-                  <TrendingUp className="size-5.5" />
-                )}
-              </span>
+            <div className="flex items-start gap-2">
+              {isCompleted ? (
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl text-white bg-linear-to-b from-[#6B7280] to-[#4B5563]">
+                  <CircleCheck className="size-5.5" />
+                </span>
+              ) : (
+                <span
+                  className={clsx(
+                    "flex size-11 shrink-0 items-center justify-center rounded-xl text-white",
+                    campaignData.infinitySlab
+                      ? "bg-linear-to-b from-[#0D50D8] to-[#072A72]"
+                      : "bg-linear-to-b from-[#0BB35A] to-[#059669]",
+                  )}
+                >
+                  {campaignData.infinitySlab ? (
+                    <Infinity className="size-5.5" />
+                  ) : (
+                    <TrendingUp className="size-5.5" />
+                  )}
+                </span>
+              )}
               <div>
                 <h3 className="font-semibold text-based text-[#072A72]">
                   {campaignData.name}
                 </h3>
-                <span className="inline-flex items-center gap-1 text-[#6B7280]">
-                  <Clock className="size-3!" />
-                  <span className="text-xs font-semibold">
-                    {campaignData.duration} left
+
+                {isCompleted ? (
+                  <span className="inline-flex items-center gap-1 text-[#0BB35A]">
+                    <CircleCheck className="size-3.5!" />
+                    <span className="text-xs font-semibold">Completed</span>
                   </span>
-                </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 text-[#6B7280]">
+                    <Clock className="size-3.5!" />
+                    <span className="text-xs font-semibold">
+                      {campaignData.duration} left
+                    </span>
+                  </span>
+                )}
               </div>
             </div>
+
+            <Badge className="gap-1 rounded-full px-2 py-1 border-0 font-semibold bg-[#D1FAE5] text-[#0BB35A]">
+              <CircleCheckBig className="size-4!" />
+
+              <span className="underline text-xs">Qualified</span>
+            </Badge>
 
             {/* <Badge
               className={clsx(

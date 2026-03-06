@@ -45,53 +45,53 @@ export const ProgressWithMarker: React.FC<ProgressWithMarkerProps> = ({
   current,
   max,
 }) => {
-  const {
-    displaySlabs,
-    currentSlab,
-    maxVal,
-    minVal,
-    range,
-    achievementPercent,
-  } = useMemo(() => {
-    const slabs = Array.isArray(allSlabs) ? allSlabs : [];
-    const sorted = [...slabs].sort(
-      (a, b) => a.slabStartPercentage - b.slabStartPercentage,
-    );
-    const achieved = sorted.filter((s) => s.slabStartPercentage <= achievement);
-    const currentSlab =
-      achieved.length > 0 ? achieved[achieved.length - 1] : null;
-    const previousSlab =
-      currentSlab != null
-        ? (achieved
-            .filter(
-              (s) => s.slabStartPercentage < currentSlab.slabStartPercentage,
+  const { displaySlabs, currentSlab, minVal, range, achievementPercent } =
+    useMemo(() => {
+      console.log(allSlabs);
+
+      const slabs = Array.isArray(allSlabs) ? allSlabs : [];
+      const sorted = [...slabs].sort(
+        (a, b) => a.slabStartPercentage - b.slabStartPercentage,
+      );
+
+      // Keep one marker per slab threshold so UI stays stable even with duplicate slabs.
+      const uniqueSorted = sorted.filter(
+        (slab, idx, arr) =>
+          idx === 0 ||
+          slab.slabStartPercentage !== arr[idx - 1].slabStartPercentage,
+      );
+
+      const achieved = sorted.filter(
+        (s) => s.slabStartPercentage <= achievement,
+      );
+      const currentSlab =
+        achieved.length > 0 ? achieved[achieved.length - 1] : null;
+
+      const displaySlabs = uniqueSorted;
+      const minVal =
+        displaySlabs.length > 0
+          ? Math.min(
+              ...displaySlabs.map((s) => s.slabStartPercentage),
+              achievement,
             )
-            .pop() ?? null)
-        : null;
-    const nextSlab =
-      sorted.find((s) => s.slabStartPercentage > achievement) ?? null;
-    const three = [previousSlab, currentSlab, nextSlab].filter(
-      (s): s is SlabMarker => s != null,
-    );
-    const minVal =
-      three.length > 0
-        ? Math.min(...three.map((s) => s.slabStartPercentage), achievement)
-        : 0;
-    const maxVal =
-      three.length > 0
-        ? Math.max(...three.map((s) => s.slabStartPercentage), achievement)
-        : Math.max(achievement, 1);
-    const range = maxVal - minVal || 1;
-    const achievementPercent = ((achievement - minVal) / range) * 100;
-    return {
-      displaySlabs: three,
-      currentSlab,
-      maxVal,
-      minVal,
-      range,
-      achievementPercent: Math.min(100, Math.max(0, achievementPercent)),
-    };
-  }, [allSlabs, achievement]);
+          : 0;
+      const maxVal =
+        displaySlabs.length > 0
+          ? Math.max(
+              ...displaySlabs.map((s) => s.slabStartPercentage),
+              achievement,
+            )
+          : Math.max(achievement, 1);
+      const range = maxVal - minVal || 1;
+      const achievementPercent = ((achievement - minVal) / range) * 100;
+      return {
+        displaySlabs,
+        currentSlab,
+        minVal,
+        range,
+        achievementPercent: Math.min(100, Math.max(0, achievementPercent)),
+      };
+    }, [allSlabs, achievement]);
 
   const slabRole = (slab: SlabMarker): "previous" | "current" | "next" => {
     if (slab.slabStartPercentage <= achievement) {
@@ -158,6 +158,7 @@ export const ProgressWithMarker: React.FC<ProgressWithMarkerProps> = ({
   const barTop = 28;
   const slabLeftPercent = (slab: SlabMarker) =>
     ((slab.slabStartPercentage - minVal) / range) * 100;
+  const clampPercent = (value: number) => Math.min(98, Math.max(2, value));
 
   return (
     <div className="space-y-1 px-4">
@@ -223,7 +224,7 @@ export const ProgressWithMarker: React.FC<ProgressWithMarkerProps> = ({
               key={idx}
               className="absolute flex flex-col items-center"
               style={{
-                left: `${Math.min(100, Math.max(0, leftPercent))}%`,
+                left: `${clampPercent(leftPercent)}%`,
                 transform: "translateX(-50%)",
                 top: barCenterY,
               }}

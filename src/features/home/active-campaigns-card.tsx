@@ -33,11 +33,18 @@ export const ActiveCampaignsCard = () => {
             outletId: selectedOutletId!,
             companyId: selectedOutlet?.companyId ?? user?.companyId,
           });
-          return res?.data || [];
+          return res?.data;
         } catch (error: any) {
           toast.error(getErrorFromApi(error));
-          return { data: [] };
+          return {};
         }
+      },
+      select: (data) => {
+        const campaigns = Array.isArray(data?.data) ? data.data : [];
+        return campaigns.filter(
+          (campaign: any) =>
+            (campaign?.campaignStatus ?? "active") === "active",
+        );
       },
       enabled: selectedOutletId != null,
     });
@@ -45,7 +52,7 @@ export const ActiveCampaignsCard = () => {
   const { campaignsData, viewAllUrl } = useMemo(() => {
     return {
       viewAllUrl: "/campaigns",
-      campaignsData: activeCampaignsData?.data?.map((data: any) => ({
+      campaignsData: activeCampaignsData?.map((data: any) => ({
         id: data?.id,
         name: data?.displayName,
         // Calculate duration from startDate and endDate in months/days
@@ -224,7 +231,7 @@ export const ActiveCampaignsCard = () => {
                       </Carousel>
                     </div>
                   </div>
-                  
+
                   <div className="grid grid-cols-2 gap-2 text-sm">
                     <div className="flex col-span-full bg-[#F5F5F5] rounded-full px-3 py-1.5 gap-1 justify-between">
                       <div className="flex gap-2 items-center align-middle">

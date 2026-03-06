@@ -36,64 +36,56 @@ export const QuickWinsCard = () => {
     return Array.isArray(raw) ? raw : [];
   }, [activeCampaignsData]);
 
-  const quickWinsItems = useMemo(() => {
-    const programEntries: Array<{
-      campaignId: string;
-      campaignName: string;
-      programName: string;
-      goal: string;
-      current: number;
-      total: number;
-      points: number;
-      gap: number;
-    }> = [];
+  const getClosestPrograms = (campaigns: any) => {
+    const programs: any[] = [];
 
-    for (const campaign of campaigns) {
-      const campaignId = campaign.id ?? "";
-      const campaignName = campaign.displayName ?? "";
-      const criterias = campaign?.criterias ?? [];
+    campaigns.forEach((campaign: any) => {
+      campaign.criterias.forEach((program: any) => {
+        const achievement = program.achievement;
 
-      for (const criteria of criterias) {
-        if (criteria.isComplete) continue;
-
-        const achievement = Number(criteria.achievement) ?? 0;
-        const rewardAchieved = Number(criteria.rewardAchieved) ?? 0;
-
-        const slabs = (criteria.slabs ?? [])
-          .slice()
-          .sort(
-            (
-              a: { slabStartPercentage: number },
-              b: { slabStartPercentage: number },
-            ) => a.slabStartPercentage - b.slabStartPercentage,
-          );
-
-        const nextSlab = slabs.find(
-          (s: { slabStartPercentage: number }) =>
-            s.slabStartPercentage > achievement,
+        const slabs = [...program.slabs].sort(
+          (a, b) => a.slabStartPercentage - b.slabStartPercentage,
         );
-        if (!nextSlab) continue;
 
-        const gap = nextSlab.slabStartPercentage - achievement;
-        const points = nextSlab.rewardQuantity - rewardAchieved;
-        const programName = criteria.name ?? criteria.displayShortName ?? "";
+        let lower = null;
+        let upper = null;
 
-        programEntries.push({
-          campaignId,
-          campaignName,
-          programName,
-          goal: `Reach ${nextSlab.slabStartPercentage} to earn ${nextSlab.rewardQuantity} pts`,
-          current: achievement,
-          total: nextSlab.slabStartPercentage,
-          points,
-          gap,
-        });
-      }
-    }
+        for (const slab of slabs) {
+          if (slab.slabStartPercentage <= achievement) {
+            lower = slab;
+          } else {
+            upper = slab;
+            break;
+          }
+        }
 
-    programEntries.sort((a, b) => a.gap - b.gap);
-    return programEntries.slice(0, 2).map(({ gap: _g, ...rest }) => rest);
+        if (lower && upper) {
+          programs.push({
+            campaignId: campaign.id,
+            campaignName: campaign.name,
+            programName: program.name,
+
+            reward: upper.rewardQuantity,
+            current: achievement - lower.slabStartPercentage,
+            total: upper.slabStartPercentage - lower.slabStartPercentage,
+
+            difference: upper.slabStartPercentage - achievement,
+          });
+        }
+      });
+    });
+
+    return programs
+      .sort((a, b) => a.difference - b.difference)
+      .slice(0, 2)
+      .map(({ difference, ...rest }) => rest);
+  };
+
+  const quickWinsItems = useMemo(() => {
+    return getClosestPrograms(campaigns);
   }, [campaigns]);
+
+  console.log(quickWinsItems);
 
   const handleViewCampaign = (campaignId: string) => {
     router.push(`/campaigns-details?id=${encodeURIComponent(campaignId)}`);
@@ -130,7 +122,7 @@ export const QuickWinsCard = () => {
                 </div>
                 <div className="space-y-1">
                   <p className="font-semibold text-sm text-[#072A72]">
-                    {item.goal}
+                    Reach {item.total - item.current} to earn {item.reward} pts
                   </p>
                   <Progress
                     value={progressPercent}
@@ -141,9 +133,9 @@ export const QuickWinsCard = () => {
                       {item.current} / {item.total}
                     </span>
                     <span className="font-semibold text-[#0BB35A]">
-                      {item.points > 0
-                        ? `+${item.points} pts`
-                        : `${item.points} pts`}
+                      {item.reward > 0
+                        ? `+${item.reward} pts`
+                        : `${item.reward} pts`}
                     </span>
                   </div>
                 </div>
