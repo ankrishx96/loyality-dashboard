@@ -80,7 +80,7 @@ export const CampaignsDetailsFeature = ({
 
       <DetailsOverview campaignDetailsData={campaignDetailsData?.data} />
 
-      <Tabs
+      {/* <Tabs
         value={activeTab}
         onValueChange={setActiveTab}
         className="w-full bg-white px-4 py-3 border-b"
@@ -101,7 +101,7 @@ export const CampaignsDetailsFeature = ({
             </TabsTrigger>
           ))}
         </TabsList>
-      </Tabs>
+      </Tabs> */}
 
       <div className="space-y-6 p-4">
         {campaignDetailsData?.data?.programs?.map((program: any) => (

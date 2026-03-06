@@ -1,9 +1,10 @@
 import { getPointsHistory } from "@/api/points";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useUser } from "@/store/features/user/useUser";
 import { getErrorFromApi } from "@/utils/helperFunctions";
 import { useQuery } from "@tanstack/react-query";
 import dayjs from "dayjs";
-import { ChevronLeft, FileText } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -11,7 +12,6 @@ import { TransactionType } from "../home/points-history";
 import { Filters } from "./filters";
 import { HistoryCard } from "./history-card";
 import { OverviewCard } from "./overview-card";
-import { Skeleton } from "@/components/ui/skeleton";
 
 export const HistoryFeature = () => {
   const [viewType, setViewType] = useState<"flickpoints" | "coupons">(
@@ -20,7 +20,7 @@ export const HistoryFeature = () => {
 
   const [filters, setFilters] = useState<any>({
     overview: "all",
-    tab: undefined,
+    tab: "alltime",
   });
 
   const router = useRouter();

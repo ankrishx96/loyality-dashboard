@@ -139,10 +139,10 @@ export default function LoginFeature() {
   };
 
   return (
-    <div className="flex flex-col space-y-4 min-h-screen bg-white font-sans overflow-hidden">
+    <div className="flex flex-col space-y-4 h-dvh bg-white font-sans overflow-hidden">
       {/* Blue Header Section */}
 
-      <div className="w-full h-[181px] relative overflow-hidden bg-linear-to-b from-[#003B99] to-[#0062FF]  text-white">
+      <div className="w-full h-45.25 relative overflow-hidden bg-linear-to-b from-[#003B99] to-[#0062FF]  text-white">
         <div className="z-10 mt-15 flex flex-col items-center gap-2 animate-in fade-in zoom-in duration-700">
           <img
             src="/assets/fa_logo.png"
@@ -204,7 +204,7 @@ export default function LoginFeature() {
               </label>
               <div className="flex gap-1 mt-2">
                 {/* Country Code Dropdown */}
-                <div className="flex items-center gap-2 border-2 border-[#E4E4E7] rounded-md px-4 py-3 bg-white">
+                <div className="flex items-center gap-2 border-2 border-[#E4E4E7] rounded-md px-4 py-3 h-12 bg-white">
                   <span className="text-[#71717A] font-semibold text-sm">
                     +91
                   </span>
@@ -222,7 +222,7 @@ export default function LoginFeature() {
                         e.target.value.replace(/\D/g, "").slice(0, 10),
                       )
                     }
-                    className="w-full border-2 border-[#E4E4E7] rounded-md px-4 py-3 bg-white text-gray-900 font-medium placeholder:text-gray-200 text-sm"
+                    className="w-full border-2 border-[#E4E4E7] rounded-md px-4 py-3 h-12 bg-white text-gray-900 font-medium placeholder:text-gray-200 text-sm"
                   />
                   {phoneNumber.length === 10 && (
                     <span className="flex absolute right-4 top-1/2 -translate-y-1/2 animate-in fade-in zoom-in duration-500 size-4.5 shrink-0 items-center justify-center rounded-full bg-[#0BB35A]">
@@ -321,7 +321,7 @@ export default function LoginFeature() {
             <Loader2 className="size-6 animate-spin" />
           ) : (
             <>
-              {step === "phone" ? "OTP" : "Login"}
+              {step === "phone" ? "Verify with OTP" : "Login"}
               <MoveRight className="size-4" />
             </>
           )}

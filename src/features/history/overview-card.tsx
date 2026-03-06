@@ -108,7 +108,7 @@ export const OverviewCard: React.FC<OverviewCardProps> = ({
         <div className="flex-1 gap-1 bg-white/10 border border-white/20 rounded-xl p-3 flex flex-col items-start">
           <span className="flex items-center gap-2 text-white/80 text-xs font-light">
             <TrendingUp className="size-4 text-[#0BB35A]" />
-            Earned
+            Lifetime Earning
           </span>
           <span className="text-white text-sm font-bold">
             {isLoading ? (

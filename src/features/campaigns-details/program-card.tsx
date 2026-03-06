@@ -10,6 +10,12 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export interface ProgramDetails {
   achievementPercentage: number;
@@ -33,6 +39,9 @@ interface ProgramCardProps {
 
 export const ProgramCard: React.FC<ProgramCardProps> = ({ programData }) => {
   const [rewardDetailsOpen, setRewardDetailsOpen] = useState(false);
+  const [unitsTooltipOpen, setUnitsTooltipOpen] = useState(false);
+  const [pointsTooltipOpen, setPointsTooltipOpen] = useState(false);
+  const isMobile = useIsMobile();
 
   const toggleRewardDetails = () => {
     setRewardDetailsOpen((prev) => !prev);
@@ -99,17 +108,51 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({ programData }) => {
             <div className="flex flex-col bg-[#F4F7FE] rounded-2xl p-3">
               <div className="text-[#6B7280] font-medium text-xs flex justify-between gap-2">
                 Units Achieved
-                <Tooltip>
-                  <TooltipTrigger>
-                    <Info className="text-[#6B7280] size-4" />
-                  </TooltipTrigger>
-                  <TooltipContent
-                    side="top"
-                    className="max-w-[180px] italic whitespace-normal break-words px-3 py-2 text-xs"
+                {isMobile ? (
+                  <Popover
+                    open={unitsTooltipOpen}
+                    onOpenChange={(open) => {
+                      setUnitsTooltipOpen(open);
+                      if (open) setPointsTooltipOpen(false);
+                    }}
                   >
-                    Number of units you've sold under this program.
-                  </TooltipContent>
-                </Tooltip>
+                    <PopoverTrigger asChild>
+                      <button
+                        type="button"
+                        aria-label="Units achieved info"
+                        className="inline-flex items-center"
+                      >
+                        <Info className="text-[#6B7280] size-4" />
+                      </button>
+                    </PopoverTrigger>
+                    <PopoverContent
+                      side="top"
+                      align="end"
+                      sideOffset={0}
+                      className="bg-foreground text-background border-0 w-fit rounded-md px-3 py-1.5 italic whitespace-normal break-words text-xs max-w-[180px]"
+                    >
+                      Number of units you've sold under this program.
+                    </PopoverContent>
+                  </Popover>
+                ) : (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button
+                        type="button"
+                        aria-label="Units achieved info"
+                        className="inline-flex items-center"
+                      >
+                        <Info className="text-[#6B7280] size-4" />
+                      </button>
+                    </TooltipTrigger>
+                    <TooltipContent
+                      side="top"
+                      className="max-w-[180px] italic whitespace-normal break-words px-3 py-2 text-xs"
+                    >
+                      Number of units you've sold under this program.
+                    </TooltipContent>
+                  </Tooltip>
+                )}
               </div>
 
               <span className="text-[#0D50D8] font-bold text-base">
@@ -120,18 +163,53 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({ programData }) => {
               <div className="flex items-center justify-between gap-1">
                 <div className="text-[#6B7280] font-medium text-xs flex justify-between gap-2">
                   FlickPoints Earned
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <Info className="text-[#6B7280] size-4" />
-                    </TooltipTrigger>
-                    <TooltipContent
-                      side="top"
-                      className="max-w-[180px] italic whitespace-normal break-words px-3 py-2 text-xs"
+                  {isMobile ? (
+                    <Popover
+                      open={pointsTooltipOpen}
+                      onOpenChange={(open) => {
+                        setPointsTooltipOpen(open);
+                        if (open) setUnitsTooltipOpen(false);
+                      }}
                     >
-                      Calculated as: Units sold x points per unit (based on your
-                      highest slab).
-                    </TooltipContent>
-                  </Tooltip>
+                      <PopoverTrigger asChild>
+                        <button
+                          type="button"
+                          aria-label="FlickPoints earned info"
+                          className="inline-flex items-center"
+                        >
+                          <Info className="text-[#6B7280] size-4" />
+                        </button>
+                      </PopoverTrigger>
+                      <PopoverContent
+                        side="top"
+                        align="end"
+                        sideOffset={0}
+                        className="bg-foreground text-background border-0 w-fit rounded-md px-3 py-1.5 italic whitespace-normal break-words text-xs max-w-[180px]"
+                      >
+                        Calculated as: Units sold x points per unit (based on
+                        your highest slab).
+                      </PopoverContent>
+                    </Popover>
+                  ) : (
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <button
+                          type="button"
+                          aria-label="FlickPoints earned info"
+                          className="inline-flex items-center"
+                        >
+                          <Info className="text-[#6B7280] size-4" />
+                        </button>
+                      </TooltipTrigger>
+                      <TooltipContent
+                        side="top"
+                        className="max-w-[180px] italic whitespace-normal break-words px-3 py-2 text-xs"
+                      >
+                        Calculated as: Units sold x points per unit (based on
+                        your highest slab).
+                      </TooltipContent>
+                    </Tooltip>
+                  )}
                 </div>
               </div>
               <span className="text-[#0BB35A] font-bold text-base">

@@ -9,9 +9,9 @@ const typeOptions = [
 ];
 
 const timeOptions = [
+  { label: "All Time", value: "alltime" },
   { label: "This Week", value: "week" },
   { label: "This Month", value: "month" },
-  { label: "All Time", value: "alltime" },
 ];
 
 interface FiltersProps {

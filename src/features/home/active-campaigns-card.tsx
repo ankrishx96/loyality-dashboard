@@ -120,7 +120,7 @@ export const ActiveCampaignsCard = () => {
       <Carousel
         opts={{
           align: "start",
-          loop: true,
+          loop: false,
           dragFree: false,
           watchDrag: (_emblaApi, evt) => {
             const target = evt?.target as Element | null;
@@ -140,7 +140,7 @@ export const ActiveCampaignsCard = () => {
               }
             >
               <Card
-                className="overflow-hidden border border-slate-200 bg-white shadow-sm gap-0 p-0"
+                className="overflow-hidden border border-slate-200 bg-white shadow-sm gap-0 p-0 h-full"
                 style={{ boxShadow: "0px 2px 8px 0px rgba(7, 42, 114, 0.08)" }}
               >
                 <CardContent className="space-y-3 p-3.5">
@@ -158,10 +158,10 @@ export const ActiveCampaignsCard = () => {
                     </div>
 
                     <div className="flex gap-2 items-center">
-                      <Badge className="rounded-full border-0 bg-[#E9F5FF] text-[#0D50D8] font-semibold">
+                      {/* <Badge className="rounded-full border-0 bg-[#E9F5FF] text-[#0D50D8] font-semibold">
                         <Award className="size-3.5 text-[#0D50D8]" />#
                         {campaign.rank ? campaign.rank : "--"}
-                      </Badge>
+                      </Badge> */}
                       <Badge className="gap-1 rounded-full border-0 bg-[#F3F4F6] text-[#6B7280] font-semibold">
                         <Clock className="size-3! text-[#FFB020]" />
                         {campaign.duration}
@@ -224,6 +224,7 @@ export const ActiveCampaignsCard = () => {
                       </Carousel>
                     </div>
                   </div>
+                  
                   <div className="grid grid-cols-2 gap-2 text-sm">
                     <div className="flex col-span-full bg-[#F5F5F5] rounded-full px-3 py-1.5 gap-1 justify-between">
                       <div className="flex gap-2 items-center align-middle">

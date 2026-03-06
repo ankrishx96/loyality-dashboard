@@ -138,7 +138,7 @@ export const HistoryCard: React.FC<HistoryCardProps> = ({
                     : "text-[#EF4444]"
                 }`}
               >
-                {transactionType === "Earned" ? "+" : "-"}
+                {transactionType === "Earned" && "+"}
                 {points}
               </span>
               <span className="text-[#6B7280] text-xs">Points</span>
