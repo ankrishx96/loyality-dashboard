@@ -227,11 +227,11 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({ programData }) => {
 
           <div className="mt-3 flex items-center gap-2 justify-between bg-linear-to-r from-[#EFF4FF] via-[#BFD4FF] to-[#ECF2FE] px-3 py-2 rounded-full">
             <span className="text-xs text-[#282828] font-normal">
-              Click on "Reward Details" for more info.
+              Click "Reward Details" for more info
             </span>
 
             <Button
-              className="text-xs font-medium rounded-full bg-linear-to-r from-[#0D50D8] to-[#072A72] text-white px-6 py-2"
+              className="text-xs font-medium rounded-full bg-linear-to-r from-[#0D50D8] to-[#072A72] text-white px-5 py-2"
               onClick={() => toggleRewardDetails()}
             >
               Reward Details

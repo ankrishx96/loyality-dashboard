@@ -176,7 +176,7 @@ export const ActiveCampaignsCard = () => {
                     </div>
                   </div>
 
-                  <div className="space-y-3 mt-4">
+                  <div className="space-y-3 mt-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold text-[#6B7280]">
                         Programs
@@ -195,11 +195,11 @@ export const ActiveCampaignsCard = () => {
                         }}
                         className="w-full overflow-hidden"
                       >
-                        <CarouselContent className="-ml-2">
+                        <CarouselContent className="-ml-1.5 mr-0.5">
                           {campaign?.programItems?.map((item: any) => (
                             <CarouselItem
                               key={item.label}
-                              className="pl-2 basis-auto!"
+                              className="pl-2 py-1 basis-auto!"
                             >
                               <Badge
                                 className={clsx(
