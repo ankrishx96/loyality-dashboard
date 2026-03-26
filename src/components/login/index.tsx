@@ -87,7 +87,7 @@ export function OTPBasedLogin({
     }
     setIsLoading(true);
     if (otpResponse == otp) {
-      toast.success("Logged in successfully");
+      // toast.success("Logged in successfully");
       router.push("/");
     } else {
       toast.error("Invalid OTP");

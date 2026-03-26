@@ -41,11 +41,15 @@ export const QuickWinsCard = () => {
 
     campaigns.forEach((campaign: any) => {
       campaign.criterias.forEach((program: any) => {
-        const achievement = program.achievement;
+        const achievement = Number(program?.achievement ?? 0);
 
-        const slabs = [...program.slabs].sort(
-          (a, b) => a.slabStartPercentage - b.slabStartPercentage,
-        );
+        const slabs = [
+          ...(Array.isArray(program?.slabs) ? program.slabs : []),
+        ].sort((a, b) => a.slabStartPercentage - b.slabStartPercentage);
+
+        if (slabs.length === 0) {
+          return;
+        }
 
         let lower = null;
         let upper = null;
@@ -57,6 +61,10 @@ export const QuickWinsCard = () => {
             upper = slab;
             break;
           }
+        }
+
+        if (!lower && upper) {
+          lower = { slabStartPercentage: 0 };
         }
 
         if (lower && upper) {
@@ -84,8 +92,6 @@ export const QuickWinsCard = () => {
   const quickWinsItems = useMemo(() => {
     return getClosestPrograms(campaigns);
   }, [campaigns]);
-
-  console.log(quickWinsItems);
 
   const handleViewCampaign = (campaignId: string) => {
     router.push(`/campaigns-details?id=${encodeURIComponent(campaignId)}`);

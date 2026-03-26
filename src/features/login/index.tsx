@@ -68,7 +68,7 @@ export default function LoginFeature() {
       setAuth({ token: response.data.token, user: userRes });
       setUserAction(userRes);
 
-      toast.success("OTP sent to your phone");
+      // toast.success("OTP sent to your phone");
       setStep("otp");
       setOtp("");
       setResendSeconds(OTP_RESEND_SECONDS);
@@ -103,7 +103,7 @@ export default function LoginFeature() {
     // Mocking OTP verification to match current project state
     setTimeout(() => {
       if (otp === "1234") {
-        toast.success("Logged in successfully");
+        // toast.success("Logged in successfully");
         router.push("/");
       } else {
         toast.error("Invalid OTP. Please try again.");
