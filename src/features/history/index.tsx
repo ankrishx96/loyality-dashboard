@@ -12,6 +12,7 @@ import { TransactionType } from "../home/points-history";
 import { Filters } from "./filters";
 import { HistoryCard } from "./history-card";
 import { OverviewCard } from "./overview-card";
+import Image from "next/image";
 
 export const HistoryFeature = () => {
   const [viewType, setViewType] = useState<"flickpoints" | "coupons">(
@@ -115,20 +116,20 @@ export const HistoryFeature = () => {
 
       <div className="space-y-4 px-4 pt-3 pb-6">
         <section className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-[#072A72]">
-              {viewType === "flickpoints"
-                ? "Transactions History"
-                : "Coupons History"}
-            </h2>
+          {!!filteredTransactions?.length && (
+            <div className="flex items-center justify-between">
+              <h2 className="text-base font-bold text-[#072A72]">
+                {viewType === "flickpoints"
+                  ? "Transactions History"
+                  : "Coupons History"}
+              </h2>
 
-            {!!filteredTransactions?.length && (
               <span className="text-xs text-[#6B7280]">
                 {filteredTransactions.length}{" "}
                 {viewType === "flickpoints" ? "transactions" : "coupons"}
               </span>
-            )}
-          </div>
+            </div>
+          )}
 
           {isPointsHistoryLoading ? (
             Array.from({ length: 4 }).map((_, i) => (
@@ -143,10 +144,7 @@ export const HistoryFeature = () => {
               />
             ))
           ) : (
-            <div className="px-4 py-8 text-center text-slate-500 font-medium text-sm">
-              No {viewType === "flickpoints" ? "transactions" : "coupons"} to
-              display at this moment.
-            </div>
+            <EmptyState />
           )}
         </section>
       </div>
@@ -179,6 +177,24 @@ const HistoryCardSkeleton = () => {
             <Skeleton className="h-4 w-16 rounded-md" />
           </div>
         </div>
+      </div>
+    </div>
+  );
+};
+
+const EmptyState = () => {
+  return (
+    <div className="px-4 py-8 flex flex-col items-center justify-center gap-1">
+      <Image
+        src="/assets/empty.svg"
+        alt={"No Coin Activity"}
+        width={162}
+        height={162}
+        className="mb-2"
+      />
+      <div className="text-sm font-semibold">No Coin Activity Yet</div>
+      <div className="text-[#8C929E] text-xs">
+        You haven’t earned or spent any coins yet.
       </div>
     </div>
   );
